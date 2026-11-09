@@ -1,0 +1,16 @@
+# LaTeX build artifacts (keep paper/main.pdf: the assignment requires the built PDF in the repo)
+*.aux
+*.log
+*.out
+*.toc
+*.blg
+*.bbl
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python / secrets
+__pycache__/
+.venv/
+.env
+*.key
