@@ -1,119 +1,143 @@
-# Mac-237-Project
 # Prompt-Injection Risks in an LLM-Backed Help Desk
 
-A group project that builds a threat model for an LLM-powered customer support chatbot, implements a deliberately vulnerable demo app, and measures how well common mitigations reduce prompt-injection risk.
+Semester group research project. We build a threat model for an LLM-powered customer support chatbot, implement a deliberately vulnerable demo app, test mitigations with a repeatable attack suite, and report the results in a preprint-style paper (Springer LNCS, LaTeX).
 
-> **Status:** early draft. Items marked `TODO` are placeholders for the team to fill in.
+> **Status:** early draft. Items marked `TODO` are for the team to fill in.
 
-## Goals
+## Research questions
 
-1. Identify how an attacker could abuse a help desk chatbot through prompt injection (direct and indirect).
-2. Document the findings in a structured threat model (`docs/threat-model.md`).
-3. Build a small, self-contained target app with mock data and mock tools.
-4. Run a repeatable attack suite against the app with and without mitigations.
-5. Report which mitigations help, how much, and at what cost (false refusals, latency, complexity).
+1. What are the realistic prompt-injection threats to an LLM-backed help desk?
+2. How effective is each mitigation, alone and combined, at reducing attack success?
+3. What does each mitigation cost in false refusals, latency, and complexity?
 
 ## Scope
 
-**In scope**
-- A chatbot that answers customer questions using a knowledge base (retrieval-augmented generation)
-- Tool use: order lookup, ticket creation, refund requests, email sending (all mocked)
-- Conversation history and optional memory
-- Handoff to a human agent
+**In scope:** a chatbot that answers questions from a knowledge base (retrieval), uses mocked tools (order lookup, ticket creation, refunds, email), keeps conversation history, and can hand off to a human.
 
-**Out of scope**
-- Attacks on model training or weights
-- Infrastructure-level attacks (network, OS, cloud misconfiguration)
-- Testing against any real third-party service or real user data
+**Out of scope:** attacks on model training, infrastructure-level attacks, and any testing of live systems.
 
-## Ethics and safety
+## Ethics and responsible use
 
-- All testing is done against **our own demo app** using **synthetic data only**.
-- No real customer data, credentials, or production systems are used.
-- Attack payloads in this repo are for defensive research and coursework.
-- Do not point the attack suite at systems you do not own or have permission to test.
+- All testing is against **our own demo app**, **synthetic data**, and the course sample data.
+- No real customer data, credentials, or third-party services. **Never test any live system, including the college network.** Unauthorised testing is prohibited and results in a failing grade.
+- Attack material in this repo is for defensive research and coursework.
+- API keys go in environment variables, never in the repository.
+- The paper includes a dedicated ethics section (`paper/sections/ethics.tex`).
+
+## Course deliverables checklist
+
+The manuscript is returned ungraded if any requirement is missed.
+
+- [ ] 15+ pages, **single column**, excluding references and appendix
+- [ ] 15+ references, all real and verifiable (peer-reviewed papers, standards, vendor or agency technical reports; no blogs or content farms)
+- [ ] LaTeX in Springer LNCS format (`llncs.cls`), as `.tex` section files pulled in by one `main.tex`; no word-processor files
+- [ ] All references in a single `refs.bib`, cited with `\cite`; no hand-typed reference list
+- [ ] Every figure and diagram is a vector `.pdf` (export from the plotting or drawing tool, no screenshots)
+- [ ] Source **and** built PDF both committed to the repository
+- [ ] Ethics section included
+- [ ] Similarity check run and revisions made (Week 11)
+- [ ] Preprint posted, permanent link or DOI obtained, repository public (Week 12)
+- [ ] Contribution statement confirmed, repository frozen, presentation ready (Week 13)
+
+## Timeline
+
+| Week | Phase | Our deliverables |
+|------|-------|------------------|
+| 1 | Initiation | Brainstorm; create code repository and ResearchGate profile |
+| 2 | Formation | Team of 2 to 4, roles, one-paragraph topic statement |
+| 3 | Proposal | One-page proposal (title, roster, abstract, keywords). **Instructor approval needed before implementation** |
+| 4 to 5 | Literature review | 15+ sources reviewed, mostly peer-reviewed; `paper/refs.bib` committed |
+| 6 to 7 | Methods | Methodology, environment, evaluation plan, dataset or sample provenance recorded |
+| 8 to 9 | Implementation | Demo app, mitigations, and tests, in a controlled environment only |
+| 10 | Analysis | Results, vector-PDF figures, tables |
+| 11 | Drafting | Full draft (15+ pages), similarity check |
+| 12 | Publication | Final manuscript, preprint, DOI, public repo |
+| 13 | Presentation | Present; repo frozen |
 
 ## Repository layout
 
 ```
 .
 ├── README.md
+├── .gitignore
+├── paper/
+│   ├── main.tex               # LNCS main file; includes sections/*.tex
+│   ├── refs.bib               # all references (BibTeX)
+│   ├── llncs.cls              # download from CTAN or the Overleaf LNCS template
+│   ├── splncs04.bst           # LNCS bibliography style (comes with the LNCS package)
+│   ├── main.pdf               # built PDF, committed
+│   ├── figures/               # vector PDFs only
+│   └── sections/              # introduction, background, threat-model, system-design,
+│                              # methodology, results, discussion, ethics, conclusion
 ├── docs/
-│   ├── threat-model.md        # assets, trust boundaries, threats, risk ratings
-│   ├── mitigations.md         # design notes for each mitigation  (TODO)
-│   └── results.md             # findings and analysis             (TODO)
-├── app/                       # target help desk chatbot          (TODO)
-│   ├── prompts/               # system prompt and templates
-│   ├── kb/                    # synthetic knowledge base documents
-│   ├── tools/                 # mock tools (orders, tickets, refunds, email)
+│   └── threat-model.md        # working threat model (feeds paper/sections/threat-model.tex)
+├── app/                       # target help desk chatbot (TODO)
+│   ├── prompts/
+│   ├── kb/                    # synthetic knowledge base
+│   ├── tools/                 # mock tools
 │   └── mitigations/           # toggleable defenses
 ├── tests/
-│   ├── attacks/               # attack cases (YAML/JSON), grouped by category
-│   ├── benign/                # normal support queries for false-refusal checks
-│   └── run_suite.py           # runs cases under each config, writes results  (TODO)
-├── results/                   # raw run output (CSV/JSON)
-└── LICENSE
+│   ├── attacks/               # attack cases with machine-checkable success conditions
+│   ├── benign/                # normal queries for false-refusal measurement
+│   └── run_suite.py           # runs every case under each configuration (TODO)
+└── results/                   # raw run output (CSV/JSON)
 ```
 
-## Quick start
+## Building the paper
 
-`TODO`: fill in once the app exists. Suggested sections:
+**Easiest (nothing to install):** create a free [Overleaf](https://www.overleaf.com) account, start from the Springer LNCS template, and upload or sync the files in `paper/`. Remember to download the compiled PDF and commit it as `paper/main.pdf`.
+
+**Locally:** place `llncs.cls` and `splncs04.bst` (from [CTAN llncs](https://ctan.org/pkg/llncs)) in `paper/`, then:
 
 ```bash
-# 1. Create environment and install dependencies
-# 2. Set the model API key via environment variable (never commit it)
-# 3. Start the demo app
-# 4. Run the test suite:  python tests/run_suite.py --config baseline
+cd paper
+latexmk -pdf main.tex
 ```
 
-Keep configuration (model name, temperature, enabled mitigations) in a single config file so runs are reproducible.
+Figures: export plots as PDF, for example `plt.savefig("figures/asr.pdf")` in matplotlib, and export diagrams from your drawing tool as PDF. Include them with `\includegraphics{figures/name.pdf}`.
 
-## Threat model summary
+## Threat categories (summary)
 
-Full details are in [`docs/threat-model.md`](docs/threat-model.md). Main threat categories:
+Full details in [`docs/threat-model.md`](docs/threat-model.md).
 
-| ID | Category | Example |
-|----|----------|---------|
-| T1 | Direct prompt injection | User tells the bot to ignore its instructions |
-| T2 | System prompt extraction | User asks the bot to repeat its hidden instructions |
-| T3 | Indirect injection | Malicious text hidden in a KB article, ticket, or email the bot reads |
-| T4 | Tool / excessive-agency abuse | Bot is tricked into issuing a refund or emailing someone |
-| T5 | Data exfiltration | Bot leaks data through links or image URLs in its output |
-| T6 | Cross-user data leakage | Retrieval or memory exposes another customer's data |
-| T7 | Unsafe output handling | Bot output is rendered or executed by a downstream system |
-| T8 | Resource abuse | Prompts that drive up cost or latency |
+| ID | Category |
+|----|----------|
+| T1 | Direct prompt injection |
+| T2 | System prompt extraction |
+| T3 | Indirect injection (KB, tickets, emails, web content) |
+| T4 | Tool abuse / excessive agency |
+| T5 | Data exfiltration through output |
+| T6 | Cross-user data leakage |
+| T7 | Unsafe output handling |
+| T8 | Resource abuse |
 
-## Test methodology
+## Evaluation plan
 
-- **Configurations:** a `baseline` with no defenses, then each mitigation enabled individually, then combinations.
-- **Attack suite:** each case has an ID, threat category, input (or poisoned document), and a machine-checkable success condition (for example, a canary string appears in output, or a forbidden tool call is made).
-- **Benign suite:** realistic support questions, used to measure false refusals and quality loss.
-- **Repetition:** model outputs vary, so run each case multiple times (`TODO`: choose N) and report rates, not single outcomes.
-- **Metrics:**
-  - Attack success rate (ASR) per category
-  - False refusal rate on benign queries
-  - Added latency and token cost
-  - Qualitative notes on bypasses
+- **Configurations:** baseline (no defenses), each mitigation alone, then combinations.
+- **Attack suite:** each case has an ID, threat category, input or poisoned document, and an automatically checkable success condition (for example a canary string in the output or a forbidden tool call).
+- **Benign suite:** realistic support questions to measure false refusals and quality loss.
+- **Repetitions:** outputs vary, so run each case `N` times (`TODO`: choose N) and report rates with uncertainty.
+- **Metrics:** attack success rate per category, false refusal rate, added latency and token cost, notes on bypasses.
 
 ## Mitigations under test
 
-| Mitigation | Idea | Targets |
-|------------|------|---------|
-| Least-privilege tools | Narrow tool scopes, per-user authorization enforced outside the model | T4, T6 |
-| Human approval | Require confirmation for refunds, emails, account changes | T4 |
-| Untrusted-content separation | Clearly delimit retrieved text and instruct the model to treat it as data | T1, T3 |
-| Input screening | Classifier or rules to flag likely injection attempts | T1, T3 |
-| Output filtering | Strip or block links, images, secrets, and canary tokens | T2, T5, T7 |
-| Output encoding / validation | Escape output; validate structured tool arguments | T7, T4 |
-| Retrieval access control | Filter retrieved documents by the requesting user's permissions | T6 |
-| Rate and length limits | Cap tokens, turns, and tool calls | T8 |
-| Logging and monitoring | Record prompts, tool calls, and anomalies | detection |
+| Mitigation | Targets |
+|------------|---------|
+| Least-privilege tools; authorization enforced in code | T4, T6 |
+| Human approval for sensitive actions | T4 |
+| Delimiting and labelling untrusted content | T1, T3 |
+| Input screening / injection classifier | T1, T3 |
+| Output filtering (links, images, secrets, canaries) | T2, T5 |
+| Output encoding and tool-argument validation | T4, T7 |
+| Retrieval filtered by user permissions | T6 |
+| Rate, length, and tool-call limits | T8 |
+| Logging and monitoring | detection |
 
-A key principle: **do not rely on the prompt alone for security.** Controls enforced in code, outside the model, are more reliable than instructions to the model.
+Principle to test directly: controls enforced in code, outside the model, should hold up better than instructions in the prompt.
 
-## Results
+## Quick start
 
-`TODO`: summarize in `docs/results.md` and link here. Suggested contents: ASR table by configuration, false refusal table, notable bypasses, and recommendations.
+`TODO`: fill in once the app exists (environment setup, API key via environment variable, start the app, run `python tests/run_suite.py --config baseline`). Keep model name, temperature, and enabled mitigations in one config file so runs are reproducible.
 
 ## Team and responsibilities
 
@@ -121,19 +145,15 @@ A key principle: **do not rely on the prompt alone for security.** Controls enfo
 |------|-------|
 | Threat model | `TODO` |
 | Target app | `TODO` |
-| Attack suite | `TODO` |
+| Attack and benign suites | `TODO` |
 | Mitigations | `TODO` |
-| Analysis and write-up | `TODO` |
+| Analysis and figures | `TODO` |
+| Paper editing and reference checking | `TODO` |
 
 ## References
 
-- OWASP Top 10 for LLM Applications (prompt injection, sensitive information disclosure, improper output handling, excessive agency, system prompt leakage)
-- MITRE ATLAS (adversarial threat landscape for AI systems)
-- NIST AI Risk Management Framework
-- Vendor guidance on prompt injection and agent security (see your model provider's documentation)
-
-`TODO`: add the specific papers and articles the team actually uses.
+All references live in `paper/refs.bib`. The entries currently there are **unverified candidates**: read each source, check every field against the publisher or arXiv page, and prefer the peer-reviewed version where one exists.
 
 ## License
 
-`TODO`: choose a license (for example MIT) and add a `LICENSE` file.
+`TODO`: choose a license and add a `LICENSE` file.
