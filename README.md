@@ -149,6 +149,7 @@ Principle to test directly: controls enforced in code, outside the model, should
 | Mitigations | `TODO` |
 | Analysis and figures | `TODO` |
 | Paper editing and reference checking | `TODO` |
+| Introduction, Background Research, and Ethical Considerations | `Ummay` |
 
 ## References
 
