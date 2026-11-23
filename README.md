@@ -143,9 +143,9 @@ Principle to test directly: controls enforced in code, outside the model, should
 
 | Area | Owner |
 |------|-------|
-| Threat model | `TODO` |
+| Threat model | `Yesenia` |
 | Target app | `TODO` |
-| Attack and benign suites | `TODO` |
+| Attack and benign suites | `Yesenia` |
 | Mitigations | `TODO` |
 | Analysis and figures | `TODO` |
 | Paper editing and reference checking | `TODO` |
