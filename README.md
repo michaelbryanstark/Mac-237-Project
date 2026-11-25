@@ -24,7 +24,7 @@ The manuscript is returned ungraded if any requirement is missed.
 - [ ] 15+ pages, **single column**, excluding references and appendix
 - [x] 15+ references, all real and verifiable (peer-reviewed papers, standards, vendor or agency technical reports; no blogs or content farms)
 - [ ] LaTeX in Springer LNCS format (`llncs.cls`), as `.tex` section files pulled in by one `main.tex`; no word-processor files
-- [ ] All references in a single `refs.bib`, cited with `\cite`; no hand-typed reference list
+- [x] All references in a single `refs.bib`, cited with `\cite`; no hand-typed reference list
 - [ ] Every figure and diagram is a vector `.pdf` (export from the plotting or drawing tool, no screenshots)
 - [ ] Source **and** built PDF both committed to the repository
 - [ ] Ethics section included
