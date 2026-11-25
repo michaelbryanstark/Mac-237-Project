@@ -3,126 +3,96 @@
 %  - Look up every entry yourself and correct authors, title, venue,
 %    year, and pages. 
 %  - The assignment needs 15+ verifiable references; add your own as you read.
-
-
-
-@inproceedings {299563,
-author = {Yupei Liu and Yuqi Jia and Runpeng Geng and Jinyuan Jia and Neil Zhenqiang Gong},
-title = {Formalizing and Benchmarking Prompt Injection Attacks and Defenses},
-booktitle = {33rd USENIX Security Symposium (USENIX Security 24)},
-year = {2024},
-isbn = {978-1-939133-44-1},
-address = {Philadelphia, PA},
-pages = {1831--1847},
-url = {https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei},
-publisher = {USENIX Association},
-month = aug
+@inproceedings{299563,
+  author        = {Yupei Liu and Yuqi Jia and Runpeng Geng and Jinyuan Jia and Neil Zhenqiang Gong},
+  title         = {Formalizing and Benchmarking Prompt Injection Attacks and Defenses},
+  booktitle     = {33rd USENIX Security Symposium (USENIX Security 24)},
+  year          = {2024},
+  isbn          = {978-1-939133-44-1},
+  address       = {Philadelphia, PA},
+  pages         = {1831--1847},
+  url           = {https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei},
+  publisher     = {USENIX Association},
+  month         = aug
 }
-
 @inproceedings{zhan-etal-2024-injecagent,
-    title = "{I}njec{A}gent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
-    author = "Zhan, Qiusi  and
-      Liang, Zhixiang  and
-      Ying, Zifan  and
-      Kang, Daniel",
-    editor = "Ku, Lun-Wei  and
-      Martins, Andre  and
-      Srikumar, Vivek",
-    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2024",
-    month = aug,
-    year = "2024",
-    address = "Bangkok, Thailand",
-    publisher = "Association for Computational Linguistics",
-    url = "https://aclanthology.org/2024.findings-acl.624/",
-    doi = "10.18653/v1/2024.findings-acl.624",
-    pages = "10471--10506",
-    abstract = "Recent work has embodied LLMs as agents, allowing them to access tools, perform actions, and interact with external content (e.g., emails or websites). However, external content introduces the risk of indirect prompt injection (IPI) attacks, where malicious instructions are embedded within the content processed by LLMs, aiming to manipulate these agents into executing detrimental actions against users. Given the potentially severe consequences of such attacks, establishing benchmarks to assess and mitigate these risks is imperative.In this work, we introduce InjecAgent, a benchmark designed to assess the vulnerability of tool-integrated LLM agents to IPI attacks. InjecAgent comprises 1,054 test cases covering 17 different user tools and 62 attacker tools. We categorize attack intentions into two primary types: direct harm to users and exfiltration of private data. We conduct a comprehensive evaluation of 30 different LLM agents and show that agents are vulnerable to IPI attacks, with ReAct-prompted GPT-4 vulnerable to attacks 24{\%} of the time. Further investigation into an enhanced setting, where the attacker instructions are reinforced with a hacking prompt, shows additional increases in success rates. Our findings raise questions about the widespread deployment of LLM Agents."
+  title         = "{I}njec{A}gent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+  author        = "Zhan, Qiusi  and Liang, Zhixiang  and Ying, Zifan  and Kang, Daniel",
+  editor        = "Ku, Lun-Wei  and Martins, Andre  and Srikumar, Vivek",
+  booktitle     = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2024",
+  month         = aug,
+  year          = "2024",
+  address       = "Bangkok, Thailand",
+  publisher     = "Association for Computational Linguistics",
+  url           = "https://aclanthology.org/2024.findings-acl.624/",
+  doi           = "10.18653/v1/2024.findings-acl.624",
+  pages         = "10471--10506",
+  abstract      = "Recent work has embodied LLMs as agents, allowing them to access tools, perform actions, and interact with external content (e.g., emails or websites). However, external content introduces the risk of indirect prompt injection (IPI) attacks, where malicious instructions are embedded within the content processed by LLMs, aiming to manipulate these agents into executing detrimental actions against users. Given the potentially severe consequences of such attacks, establishing benchmarks to assess and mitigate these risks is imperative.In this work, we introduce InjecAgent, a benchmark designed to assess the vulnerability of tool-integrated LLM agents to IPI attacks. InjecAgent comprises 1,054 test cases covering 17 different user tools and 62 attacker tools. We categorize attack intentions into two primary types: direct harm to users and exfiltration of private data. We conduct a comprehensive evaluation of 30 different LLM agents and show that agents are vulnerable to IPI attacks, with ReAct-prompted GPT-4 vulnerable to attacks 24{\%} of the time. Further investigation into an enhanced setting, where the attacker instructions are reinforced with a hacking prompt, shows additional increases in success rates. Our findings raise questions about the widespread deployment of LLM Agents."
 }
-
 @inproceedings{NEURIPS2024_97091a51,
- author = {Debenedetti, Edoardo and Zhang, Jie and Balunovic, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram\`{e}r, Florian},
- booktitle = {Advances in Neural Information Processing Systems},
- doi = {10.52202/079017-2636},
- editor = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
- pages = {82895--82920},
- publisher = {Curran Associates, Inc.},
- title = {AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents},
- url = {https://proceedings.neurips.cc/paper_files/paper/2024/file/97091a5177d8dc64b1da8bf3e1f6fb54-Paper-Datasets_and_Benchmarks_Track.pdf},
- volume = {37},
- year = {2024}
+  author        = {Debenedetti, Edoardo and Zhang, Jie and Balunovic, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram\`{e}r, Florian},
+  booktitle     = {Advances in Neural Information Processing Systems},
+  doi           = {10.52202/079017-2636},
+  editor        = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
+  pages         = {82895--82920},
+  publisher     = {Curran Associates, Inc.},
+  title         = {AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents},
+  url           = {https://proceedings.neurips.cc/paper_files/paper/2024/file/97091a5177d8dc64b1da8bf3e1f6fb54-Paper-Datasets_and_Benchmarks_Track.pdf},
+  volume        = {37},
+  year          = {2024}
 }
-
-@inproceedings {307694,
-author = {Sizhe Chen and Julien Piet and Chawin Sitawarin and David Wagner},
-title = {{StruQ}: Defending Against Prompt Injection with Structured Queries},
-booktitle = {34th USENIX Security Symposium (USENIX Security 25)},
-year = {2025},
-isbn = {978-1-939133-52-6},
-address = {Seattle, WA},
-pages = {2383--2400},
-url = {https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe},
-publisher = {USENIX Association},
-month = aug
+@inproceedings{307694,
+  author        = {Sizhe Chen and Julien Piet and Chawin Sitawarin and David Wagner},
+  title         = {{StruQ}: Defending Against Prompt Injection with Structured Queries},
+  booktitle     = {34th USENIX Security Symposium (USENIX Security 25)},
+  year          = {2025},
+  isbn          = {978-1-939133-52-6},
+  address       = {Seattle, WA},
+  pages         = {2383--2400},
+  url           = {https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe},
+  publisher     = {USENIX Association},
+  month         = aug
 }
-
-
 @inproceedings{ICLR2024_519c5152,
- author = {Toyer, Sam and Watkins, Olivia and Mendes, Ethan and Svegliato, Justin and Bailey, Luke and Wang, Tiffany and Ong, Isaac and Elmaaroufi, Karim and Abbeel, Pieter and darrell, trevor and Ritter, Alan and Russell, Stuart},
- booktitle = {International Conference on Learning Representations},
- editor = {B. Kim and Y. Yue and S. Chaudhuri and K. Fragkiadaki and M. Khan and Y. Sun},
- pages = {18714--18746},
- title = {Tensor Trust: Interpretable Prompt Injection Attacks from an Online Game},
- url = {https://proceedings.iclr.cc/paper_files/paper/2024/file/519c51529c3544b3430bd8b17d400365-Paper-Conference.pdf},
- volume = {2024},
- year = {2024}
+  author        = {Toyer, Sam and Watkins, Olivia and Mendes, Ethan and Svegliato, Justin and Bailey, Luke and Wang, Tiffany and Ong, Isaac and Elmaaroufi, Karim and Abbeel, Pieter and darrell, trevor and Ritter, Alan and Russell, Stuart},
+  booktitle     = {International Conference on Learning Representations},
+  editor        = {B. Kim and Y. Yue and S. Chaudhuri and K. Fragkiadaki and M. Khan and Y. Sun},
+  pages         = {18714--18746},
+  title         = {Tensor Trust: Interpretable Prompt Injection Attacks from an Online Game},
+  url           = {https://proceedings.iclr.cc/paper_files/paper/2024/file/519c51529c3544b3430bd8b17d400365-Paper-Conference.pdf},
+  volume        = {2024},
+  year          = {2024}
 }
-
 @inproceedings{schulhoff-etal-2023-ignore,
-    title = "Ignore This Title and {H}ack{AP}rompt: Exposing Systemic Vulnerabilities of {LLM}s Through a Global Prompt Hacking Competition",
-    author = "Schulhoff, Sander  and
-      Pinto, Jeremy  and
-      Khan, Anaum  and
-      Bouchard, Louis-Fran{\c{c}}ois  and
-      Si, Chenglei  and
-      Anati, Svetlina  and
-      Tagliabue, Valen  and
-      Kost, Anson  and
-      Carnahan, Christopher  and
-      Boyd-Graber, Jordan",
-    editor = "Bouamor, Houda  and
-      Pino, Juan  and
-      Bali, Kalika",
-    booktitle = "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
-    month = dec,
-    year = "2023",
-    address = "Singapore",
-    publisher = "Association for Computational Linguistics",
-    url = "https://aclanthology.org/2023.emnlp-main.302/",
-    doi = "10.18653/v1/2023.emnlp-main.302",
-    pages = "4945--4977",
-    abstract = "Large Language Models (LLMs) are increasingly being deployed in interactive contexts that involve direct user engagement, such as chatbots and writing assistants. These deployments are increasingly plagued by prompt injection and jailbreaking (collectively, prompt hacking), in which models are manipulated to ignore their original instructions and instead follow potentially malicious ones. Although widely acknowledged as a significant security threat, there is a dearth of a large-scale resource and quantitative study on prompt hacking. To address this lacuna, we launch a global prompt hacking competition, which allows for free-form human input attacks. We elicit 600K+ adversarial prompts against three state-of-the-art LLMs. We describe the dataset, which empirically verifies that current LLMs can indeed be manipulated via prompt hacking. We also present a comprehensive ontology of the types of adversarial prompts."
+  title         = "Ignore This Title and {H}ack{AP}rompt: Exposing Systemic Vulnerabilities of {LLM}s Through a Global Prompt Hacking Competition",
+  author        = "Schulhoff, Sander  and Pinto, Jeremy  and Khan, Anaum  and Bouchard, Louis-Fran{\c{c}}ois  and Si, Chenglei  and Anati, Svetlina  and Tagliabue, Valen  and Kost, Anson  and Carnahan, Christopher  and Boyd-Graber, Jordan",
+  editor        = "Bouamor, Houda  and Pino, Juan  and Bali, Kalika",
+  booktitle     = "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+  month         = dec,
+  year          = "2023",
+  address       = "Singapore",
+  publisher     = "Association for Computational Linguistics",
+  url           = "https://aclanthology.org/2023.emnlp-main.302/",
+  doi           = "10.18653/v1/2023.emnlp-main.302",
+  pages         = "4945--4977",
+  abstract      = "Large Language Models (LLMs) are increasingly being deployed in interactive contexts that involve direct user engagement, such as chatbots and writing assistants. These deployments are increasingly plagued by prompt injection and jailbreaking (collectively, prompt hacking), in which models are manipulated to ignore their original instructions and instead follow potentially malicious ones. Although widely acknowledged as a significant security threat, there is a dearth of a large-scale resource and quantitative study on prompt hacking. To address this lacuna, we launch a global prompt hacking competition, which allows for free-form human input attacks. We elicit 600K+ adversarial prompts against three state-of-the-art LLMs. We describe the dataset, which empirically verifies that current LLMs can indeed be manipulated via prompt hacking. We also present a comprehensive ontology of the types of adversarial prompts."
 }
 }
-
 @techreport{vassilev2024aml,
-  author = {Vassilev, Apostol and Oprea, Alina and Fordyce, Alie and Anderson, Hyrum},
-  title = {Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations},
-  institution = {National Institute of Standards and Technology},
-  number = {NIST AI 100-2e2023},
-  year = {2024},
-  doi = {10.6028/NIST.AI.100-2e2023},
-  note = {https://csrc.nist.gov/pubs/ai/100/2/e2025/final}
+  author        = {Vassilev, Apostol and Oprea, Alina and Fordyce, Alie and Anderson, Hyrum},
+  title         = {Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations},
+  institution   = {National Institute of Standards and Technology},
+  number        = {NIST AI 100-2e2023},
+  year          = {2024},
+  doi           = {10.6028/NIST.AI.100-2e2023},
+  note          = {https://csrc.nist.gov/pubs/ai/100/2/e2025/final}
 }
-
 @techreport{tabassi2023airmf,
-  author = {Tabassi, Elham},
-  title = {Artificial Intelligence Risk Management Framework ({AI RMF} 1.0)},
-  institution = {National Institute of Standards and Technology},
-  number = {NIST AI 100-1},
-  year = {2023},
-  doi = {10.6028/NIST.AI.100-1},
-  note = {https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf}
+  author        = {Tabassi, Elham},
+  title         = {Artificial Intelligence Risk Management Framework ({AI RMF} 1.0)},
+  institution   = {National Institute of Standards and Technology},
+  number        = {NIST AI 100-1},
+  year          = {2023},
+  doi           = {10.6028/NIST.AI.100-1},
+  note          = {https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf}
 }
-
-
-
