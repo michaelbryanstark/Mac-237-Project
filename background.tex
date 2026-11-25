@@ -1,9 +1,30 @@
+
 \section{Background and Related Work}\label{sec:background}
-% TODO: synthesise, do not just list. Suggested subsections:
-%  - Prompt injection and jailbreaking: definitions, direct vs.\ indirect
-%  - LLM agents, tool use, and excessive agency
-%  - Benchmarks and attack datasets
-%  - Defenses: prompt-level, detection, training-based, system-level design
-%  - Threat-modeling methods (e.g.\ STRIDE) and risk frameworks
-% Every claim needs a \cite{...} to a source in refs.bib that you have actually read.
-Related work goes here.
+
+\subsection{Prompt Injection and Jailbreaking}
+
+Prompt injection is a security vulnerability in large language model (LLM) applications in which untrusted instructions interfere with the intended behavior of the system. Direct prompt injection originates from user input, while indirect prompt injection originates from external content processed by the application. Jailbreaking refers to attempts to bypass the safety restrictions of a language model. Although these threats are related, prompt injection is particularly concerning for applications that process external information \cite{299563,zhan-etal-2024-injecagent}.
+
+\subsection{LLM Agents, Tool Use, and Excessive Agency}
+
+LLM agents can interact with external tools, retrieve information, and perform tasks on behalf of users. In a customer support application, these capabilities can improve efficiency but also introduce security risks. Excessive agency occurs when an application grants an AI agent more permissions or autonomy than necessary. Research on tool-integrated agents demonstrates the importance of protecting sensitive information and enforcing appropriate authorization boundaries \cite{zhan-etal-2024-injecagent}.
+
+\subsection{Benchmarks and Attack Datasets}
+
+Security benchmarks provide structured environments for evaluating the reliability and security of LLM applications. Liu et al. developed a systematic framework for comparing prompt injection attacks and defenses \cite{299563}. AgentDojo extends this approach by evaluating tool-integrated agents using realistic tasks and security test cases \cite{NEURIPS2024_97091a51}.
+
+These studies motivate the evaluation of both malicious and legitimate requests in our help desk application. Measuring both categories is important because a security control should prevent unauthorized behavior without unnecessarily blocking legitimate customer requests.
+
+\subsection{Defense Mechanisms}
+
+Prompt injection defenses can be implemented at several levels, including input screening, prompt-level restrictions, model training, and application-level security controls. StruQ introduces a structured approach that separates trusted instructions from untrusted data and uses specialized model training to improve resistance to prompt injection \cite{307694}.
+
+Application-level controls, such as least privilege, output validation, and independent authorization checks, provide additional protection. This project aims to evaluate individual and combined security controls while considering their effects on usability and response time.
+
+\subsection{Threat Modeling and Risk Management}
+
+Threat modeling helps identify valuable assets, potential threats, vulnerabilities, and trust boundaries within an application. The STRIDE framework organizes threats into six categories: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.
+
+For an LLM-backed help desk, threat modeling can help identify risks related to customer information, unauthorized access, and application functionality. A structured risk management approach supports the selection and evaluation of appropriate security controls.
+
+Together, these research areas provide the foundation for evaluating prompt injection risks and defensive measures in the proposed help desk application.
