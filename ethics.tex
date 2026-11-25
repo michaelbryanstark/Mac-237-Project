@@ -1,12 +1,19 @@
 \section{Ethical Considerations and Responsible Use}\label{sec:ethics}
-% Required by the course. Suggested subsections:
+
 \subsection*{Scope and authorisation}
-% All testing was against our own demo application, synthetic data, and the course sample data.
-% No live third-party or college systems were tested.
+
+This project is intended for educational and defensive cybersecurity research. All testing will be limited to the team's demonstration help desk application, synthetic data, and authorized course sample data. No live third-party applications, college systems, or production services will be targeted. The purpose of the research is to understand prompt injection risks and evaluate security measures in a controlled environment.
+
 \subsection*{Data handling}
-% No real customer data. How synthetic data was generated. API keys kept out of the repository.
+
+Protecting sensitive information is an important responsibility when developing and testing AI-powered applications. The project will use synthetic customer records and fictional support requests rather than real customer information. API keys and authentication credentials must be stored securely using environment variables and must not be included in the GitHub repository. Test results and logs should also be reviewed to prevent accidental disclosure of sensitive information.
+
 \subsection*{Dual-use and release decisions}
-% What attack material is published and why; how the released attack suite is framed for defensive use.
+
+Prompt injection research presents dual-use concerns because knowledge developed for defensive purposes could also be misused. Any test materials shared by the team should be limited to what is necessary to explain and evaluate security controls within the demonstration environment. Published research should emphasize vulnerability awareness, defensive measures, and responsible security testing rather than unauthorized exploitation.
+
 \subsection*{Safeguards against misuse}
-% Documentation, scope statements, no operational attacks on real services.
-Ethics text goes here.
+
+The project documentation should clearly explain the authorized testing scope, educational purpose, and limitations of the demonstration application. Security controls such as least privilege, input screening, output validation, and independent authorization checks can help reduce the risk of unauthorized actions. The project will emphasize responsible AI development, privacy protection, and ethical cybersecurity practices.
+
+Overall, this project aims to improve understanding of prompt injection vulnerabilities while maintaining a responsible and ethical approach to cybersecurity research.
