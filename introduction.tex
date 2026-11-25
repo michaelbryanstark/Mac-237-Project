@@ -1,12 +1,34 @@
-\section{Introduction}\label{sec:intro}
-% TODO: motivation (LLM help desks are common and have tool access), the core problem
-% (instructions and data share one text channel), research questions, contributions, paper outline.
-%
-% Suggested research questions:
-%  RQ1. What are the realistic prompt-injection threats to an LLM-backed help desk?
-%  RQ2. How effective is each mitigation, alone and combined, at reducing attack success?
-%  RQ3. What does each mitigation cost in false refusals, latency, and complexity?
-%
-% Contributions list (edit to match what you actually deliver):
-%  (1) a threat model, (2) an open demo app and attack suite, (3) an ablation of mitigations.
-Introduction text goes here.
+ \section{Introduction}\label{sec:intro}
+
+Large language models (LLMs) are increasingly being incorporated into customer service applications to answer questions, provide technical assistance, and improve the efficiency of help desk operations. However, integrating these models into applications also introduces security and privacy concerns. A particularly important concern is prompt injection, which can cause an AI system to behave in ways that conflict with its intended instructions \cite{perez2022ignore}.
+
+Prompt injection is a security vulnerability in which untrusted input influences the behavior of a language model. Direct prompt injection originates from user input, while indirect prompt injection originates from external information processed by the application. Previous research has identified the difficulty of distinguishing trusted instructions from untrusted information in LLM-based applications \cite{greshake2023indirect}.
+
+In an AI-powered help desk, this vulnerability is particularly concerning because the chatbot may have access to customer information, support tickets, order records, and administrative functions. Inadequate security controls could result in unauthorized actions, privacy violations, or incorrect responses. Therefore, protecting the application requires attention to both model behavior and application-level security.
+
+The purpose of this research is to investigate prompt-injection risks in an LLM-backed help desk and evaluate defensive measures that improve its security while maintaining usability. The project focuses on a controlled demonstration application using synthetic customer information and simulated tools rather than real customer accounts or production systems.
+
+\subsection{Research Questions}
+
+This study addresses the following research questions:
+
+\begin{enumerate}
+    \item What are the realistic prompt-injection threats to an LLM-backed help desk?
+    \item How effective is each mitigation, alone and combined, at reducing attack success?
+    \item What does each mitigation cost in terms of false refusals, latency, and complexity?
+\end{enumerate}
+
+\subsection{Research Objectives and Contributions}
+
+The main objective of this project is to evaluate practical security measures for AI-powered customer support applications. The proposed research contributions include:
+
+\begin{itemize}
+    \item A structured threat model identifying security risks, protected assets, and trust boundaries.
+    \item A controlled help desk demonstration application for security evaluation.
+    \item A comparative evaluation of security controls, including access restrictions, input screening, output validation, and authorization.
+    \item Practical recommendations for improving the security and responsible deployment of LLM-backed help desk applications.
+\end{itemize}
+
+\subsection{Paper Organization}
+
+The remainder of this paper presents background research and related work, followed by the threat model, system design, and proposed security mitigations. The evaluation methodology describes the testing process and performance metrics. The results and discussion sections examine the findings, limitations, and opportunities for improvement. Finally, the paper discusses ethical considerations and concludes with the main research findings.
