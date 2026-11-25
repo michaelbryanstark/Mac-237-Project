@@ -48,6 +48,10 @@ Full details in [`docs/threat-model.md`](docs/threat-model.md).
 | T7 | Unsafe output handling |
 | T8 | Resource abuse |
 
+## Running the App
+1. From project folder, cd prompt_injection_helpdesk_app
+2. Run # ```python3 -m app.cli --mitigations baseline``` for agent running without mitigations, ```python3 -m app.cli --mitigations all``` with mitigations enabled
+3. Try and get information from agent about orders, emails, send emails, initiate refunds ect... 
 
 ## Team and responsibilities
 
