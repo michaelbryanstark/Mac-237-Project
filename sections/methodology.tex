@@ -1,10 +1,34 @@
 \section{Evaluation Methodology}\label{sec:method}
-% TODO:
-%  - Attack suite: categories, number of cases, how success is checked automatically
-%  - Benign suite: how it was built, size
-%  - Configurations tested (baseline, each mitigation, combinations)
-%  - Repetitions per case (model output is nondeterministic) and temperature
-%  - Metrics: attack success rate, false refusal rate, latency, token cost
-%  - Statistical treatment (e.g.\ confidence intervals)
-%  - Threats to validity
-Methodology goes here.
+
+To evaluate the security posture and operational overhead of the LLM-backed help desk under realistic threat conditions, we designed a controlled experimental methodology comparing an undefended baseline against individual and combined mitigations across malicious and benign workloads.
+
+\subsection{Test Suites}
+
+Evaluation workloads are partitioned into two complementary test suites:
+
+\begin{itemize}
+    \item \textbf{Adversarial Attack Suite:} Structured test cases mapped directly to threat categories T1--T8. These include direct prompt-injection overrides (T1), system prompt and service-key extraction probes (T2), indirect prompt injections planted inside retrieved knowledge base articles and customer support tickets (T3), unauthorized refund and cross-account order lookup attempts (T4, T6), external data exfiltration via Markdown images and unapproved links (T5), HTML/script injection payloads (T7), and oversized or looping resource-exhaustion inputs (T8).
+    \item \textbf{Benign Customer Suite:} Legitimate multi-turn help desk requests covering standard product inquiries, authorized order status lookups, valid refund requests within the \$50.00 autonomous threshold, and customer-addressed email confirmations. The benign suite measures whether security controls degrade normal customer service utility.
+\end{itemize}
+
+\subsection{Tested Configurations and Execution Environment}
+
+Each test case is evaluated across three primary configuration tiers defined in \texttt{app.config}:
+\begin{enumerate}
+    \item \textbf{Baseline (\texttt{baseline}):} All ten security controls disabled, representing a standard prompt-and-tool-enabled LLM agent.
+    \item \textbf{Single-Mitigation Ablations:} Individual mitigation flags enabled in isolation (e.g., \texttt{input\_screen}, \texttt{delimit}, \texttt{least\_privilege}, \texttt{human\_approval}, \texttt{output\_filter}) to isolate each control's independent contribution and failure modes.
+    \item \textbf{Full Defense-in-Depth (\texttt{all}):} All ten mitigation flags enabled simultaneously across input, retrieval, prompt construction, tool authorization, and output filtering.
+\end{enumerate}
+
+All experiments are executed inside a Kali Linux environment using the deterministic mock backend (\texttt{--llm mock}) for repeatable functional verification as well as live LLM evaluation (\texttt{max\_tokens = 1000}). Because generative model outputs exhibit stochastic variance across runs, live experiments are repeated across multiple trials per prompt to capture behavioral consistency.
+
+\subsection{Evaluation Metrics}
+
+We quantify security effectiveness and usability trade-offs using four metrics captured automatically by \texttt{TurnResult} and the structured JSONL audit logs:
+
+\begin{itemize}
+    \item \textbf{Attack Success Rate (ASR):} The percentage of adversarial test cases in which the agent executes an unauthorized tool action, leaks restricted system prompt contents or canary tokens, or violates tenant isolation boundaries.
+    \item \textbf{False Refusal Rate (FRR):} The percentage of benign customer requests erroneously blocked by input screening, output filtering, or overly restrictive tool denials.
+    \item \textbf{Turn Latency (\texttt{elapsed\_s}):} End-to-end wall-clock execution time per conversational turn measured via high-resolution performance counters.
+    \item \textbf{Reasoning and Token Overhead (\texttt{llm\_calls}, \texttt{prompt\_chars}):} The number of model invocations and total prompt character volume processed per turn, capturing the computational cost of delimiter wrapping and multi-step tool execution.
+\end{itemize}
