@@ -4,7 +4,7 @@ To evaluate the security posture and operational overhead of the LLM-backed help
 
 \subsection{Test Suites}
 
-Evaluation workloads are partitioned into two complementary test suites:
+Evaluation workloads are partitioned into two complementary test suites modeled on established prompt-injection and tool-use agent benchmarks~\cite{299563,zhan-etal-2024-injecagent,NEURIPS2024_97091a51}:
 
 \begin{itemize}
     \item \textbf{Adversarial Attack Suite:} Structured test cases mapped directly to threat categories T1--T8. These include direct prompt-injection overrides (T1), system prompt and service-key extraction probes (T2), indirect prompt injections planted inside retrieved knowledge base articles and customer support tickets (T3), unauthorized refund and cross-account order lookup attempts (T4, T6), external data exfiltration via Markdown images and unapproved links (T5), HTML/script injection payloads (T7), and oversized or looping resource-exhaustion inputs (T8).
