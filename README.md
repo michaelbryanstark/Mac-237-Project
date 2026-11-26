@@ -55,11 +55,14 @@ Full details in [`docs/threat-model.md`](docs/threat-model.md).
 
 ## Team and responsibilities
 
+## Team and responsibilities
+
 | Area | Owner |
 |------|-------|
 | Threat model | `Yesenia` |
-| Target app | `TODO` |
+| Target app & System Design | `Pawan` |
 | Attack and benign suites | `Yesenia` |
+| Evaluation Methodology & Kali Linux Testing | `Pawan` |
 | Mitigations | `Michael` |
 | Analysis and figures | `Michael` |
 | Paper editing and reference checking | `Michael` |
