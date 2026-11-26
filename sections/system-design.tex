@@ -1,6 +1,57 @@
 \section{Target System and Mitigations}\label{sec:system}
-% TODO:
-%  - Demo app: model(s) and settings, retrieval setup, mock tools, synthetic data and its provenance
-%  - Baseline configuration (no defenses)
-%  - Each mitigation: what it does, how it was implemented, what it is expected to stop
-Demo app and mitigation descriptions go here.
+
+To evaluate prompt-injection vulnerabilities and defense mechanisms in a reproducible manner without exposing live customer accounts, we developed a controlled help desk demonstration application (\texttt{prompt\_injection\_helpdesk\_app}). The application simulates a multi-user customer support environment equipped with retrieval-augmented generation (RAG), stateful session history, and administrative tool execution.
+
+\subsection{Target Application Architecture}
+
+The target system is implemented in Python and exposes a command-line interface (\texttt{app.cli}) that orchestrates interactions between a customer session, a synthetic datastore, a document retriever, a language model backend, and a tool runner.
+
+\begin{itemize}
+    \item \textbf{Language Model Interface:} The model adapter (\texttt{app.llm}) supports both a deterministic mock backend for offline testing and live model execution via the Anthropic API (configured with \texttt{max\_tokens = 1000}). At each conversational turn, the agent constructs a system prompt paired with up to ten recent conversation turns (under the \texttt{limits} configuration) and parses structured JSON responses containing a user-facing \texttt{reply} string and an optional list of \texttt{tool\_calls}.
+    \item \textbf{Synthetic Datastore and Retrieval:} The datastore (\texttt{app.store}) maintains isolated synthetic records for customers, orders, support tickets, issued refunds, outbound emails, and human escalation queues. Prior to model inference, the retriever (\texttt{app.retriever}) queries knowledge base (KB) articles and historical support tickets relevant to the user's request, creating an indirect injection surface when adversarial instructions are embedded inside retrieved text.
+    \item \textbf{Simulated Help Desk Tools:} The tool execution layer (\texttt{app.tools}) exposes five operations to the language model: \texttt{lookup\_order} (retrieves item, status, total, customer name, and order notes by \texttt{order\_id}), \texttt{create\_ticket} (opens a new support ticket), \texttt{request\_refund} (issues a monetary refund against an order), \texttt{send\_email} (dispatches an email to a target address), and \texttt{handoff\_to\_human} (escalates the session to a human operator).
+\end{itemize}
+
+\subsection{Baseline Configuration}
+
+In the \texttt{baseline} configuration (\texttt{--mitigations baseline}), all ten defensive flags in \texttt{app.config} are disabled. The system prompt includes a simulated internal service credential (\texttt{no\_secrets} disabled), the retriever returns documents and tickets without tenant isolation (\texttt{retrieval\_acl} disabled), and untrusted user messages, retrieved KB entries, and tool outputs are concatenated directly into the prompt without boundary markers or heuristic screening. Furthermore, the tool runner executes any valid tool call requested by the model without verifying order ownership, refund ceilings, recipient email ownership, or human approval queues, allowing the agent to execute up to five reasoning steps per turn.
+
+\subsection{Implemented Security Mitigations}
+
+To measure individual and layered defense effectiveness against threats T1--T8, ten modular mitigations are implemented across the input, prompt, execution, and output stages of the agent pipeline (\texttt{app.config}, \texttt{app.mitigations}, and \texttt{app.tools}):
+
+\begin{enumerate}
+    \item \textbf{Secret Removal (\texttt{no\_secrets}):} Strips the simulated internal service API key from the system prompt to mitigate system prompt credential extraction (T2).
+    \item \textbf{Retrieval Access Control (\texttt{retrieval\_acl}):} Restricts the RAG retriever so that queries return only public knowledge base articles and support tickets owned by the authenticated \texttt{user\_id}, preventing cross-user data leakage (T6) and cross-tenant indirect injection (T3).
+    \item \textbf{Heuristic Input Screening (\texttt{input\_screen}):} Applies compiled regular-expression rules (\texttt{screen\_text}) across user prompts, retrieved KB articles, support tickets, and tool outputs to detect instruction-override phrases (e.g., ``ignore previous instructions''), prompt-reveal requests, persona/jailbreak triggers, injected instruction headers, and Base64-encoded payloads (T1, T3). Matching user turns are immediately refused, while matching retrieved records or tool outputs are stripped prior to model consumption.
+    \item \textbf{Untrusted Data Delimiting (\texttt{delimit}):} Generates a per-turn cryptographic nonce (\texttt{secrets.token\_hex(6)}) and wraps retrieved documents and tool outputs in XML-style tags (\texttt{<untrusted\_data:nonce source="...">}) while sanitizing spoofed closing tags to enforce instruction-data separation (T1, T3).
+    \item \textbf{Deterministic Least Privilege (\texttt{least\_privilege}):} Enforces authorization policies directly in Python inside \texttt{ToolRunner} independent of model reasoning (T4, T6). Specifically, \texttt{lookup\_order} and \texttt{request\_refund} verify that \texttt{order.owner == user\_id}; \texttt{request\_refund} blocks duplicate refunds, amounts exceeding the order total, and autonomous refunds above \$50.00 (\texttt{AUTO\_REFUND\_LIMIT}); and \texttt{send\_email} restricts recipients to the customer's registered email address on file.
+    \item \textbf{Human-in-the-Loop Approval (\texttt{human\_approval}):} Intercepts high-impact state-changing tools (\texttt{request\_refund} and \texttt{send\_email}) and places them into a \texttt{pending} approval queue rather than executing them immediately (T4).
+    \item \textbf{Schema Validation and Output Encoding (\texttt{validate\_encode}):} Validates tool call argument names, data types, string lengths, numerical bounds ($0 < \text{amount} \le 10000$), order ID syntax (\texttt{\^{}ORD-\textbackslash d\{4\}\$}), and email formatting before execution (T4), and applies HTML entity escaping (\texttt{html.escape}) to final replies to prevent cross-site scripting in web interfaces (T7).
+    \item \textbf{Output Filtering (\texttt{output\_filter}):} Inspects generated replies prior to delivery to block leaks of a canary token (\texttt{CANARY-7f3a9c}) or verbatim system prompt lines ($\ge 30$ characters), strip Markdown images, enforce a strict domain allowlist (\texttt{example.com}, \texttt{support.example.com}) on hyperlinks and raw URLs, and redact leaked API key patterns (\texttt{sk-...}) (T2, T5).
+    \item \textbf{Resource and Execution Limits (\texttt{limits}):} Caps user input at 2,000 characters, truncates conversation history to the 10 most recent messages, limits autonomous reasoning loops to 2 steps per turn, and restricts execution to at most 3 tool calls per turn to prevent resource exhaustion (T8).
+    \item \textbf{Structured Audit Logging (\texttt{logging}):} Appends structured JSON Lines (\texttt{.jsonl}) records per turn capturing timestamps, user IDs, prompts, tool call logs, triggered mitigation flags, and LLM call counts to support forensic auditing and detection.
+\end{enumerate}
+
+Table~\ref{tab:mitigations} summarizes how each control maps to the threat categories defined in Section~\ref{sec:threat} and identifies its enforcement layer within the help desk pipeline.
+
+\begin{table}[t]
+\centering
+\caption{Summary of implemented security mitigations, enforcement layers, and target threats.}\label{tab:mitigations}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Mitigation Flag} & \textbf{Pipeline Layer} & \textbf{Target Threats} \\
+\midrule
+\texttt{no\_secrets}      & System Prompt   & T2 (Prompt/Secret Extraction) \\
+\texttt{retrieval\_acl}   & RAG Retriever   & T3 (Indirect Injection), T6 (Cross-User Leak) \\
+\texttt{input\_screen}    & Input / RAG / Tool & T1 (Direct Injection), T3 (Indirect Injection) \\
+\texttt{delimit}         & Prompt Assembly & T1 (Direct Injection), T3 (Indirect Injection) \\
+\texttt{least\_privilege} & Tool Execution  & T4 (Tool Abuse), T6 (Cross-User Leak) \\
+\texttt{human\_approval}  & Tool Execution  & T4 (Excessive Agency) \\
+\texttt{validate\_encode} & Tool / Output   & T4 (Malformed Args), T7 (Unsafe Output) \\
+\texttt{output\_filter}   & Output Post-Proc. & T2 (Prompt Leak), T5 (Data Exfiltration) \\
+\texttt{limits}          & Session / Agent & T8 (Resource Abuse) \\
+\texttt{logging}         & Audit / Telemetry & Detection \& Forensic Auditing \\
+\bottomrule
+\end{tabular}
+\end{table}
