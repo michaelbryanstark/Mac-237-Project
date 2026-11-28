@@ -5,6 +5,7 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}   % figures must be vector PDF: \includegraphics{figures/name.pdf}
+\usepackage{float} 
 \usepackage{booktabs}
 \usepackage{hyperref}
 
@@ -14,16 +15,14 @@
 \titlerunning{Prompt Injection in an LLM Help Desk}  % TODO: shorten if needed
 
 % TODO: replace with team members (2 to 4)
-\author{Michael Stark\inst{1} \and Second Author\inst{1} \and Third Author\inst{1} \and Pawan Gurung\inst{1}}
+\author{Michael Stark\inst{1} \and Yesenia\inst{1} \and Ummay\inst{1} \and Pawan Gurung\inst{1}}
 \authorrunning{M. Stark et al.}
-\institute{LaGuardia Community College, CUNY, Long Island City, NY, USA\\
-\email{\{first,second,third\}@example.edu}}
+\institute{LaGuardia Community College, CUNY, Long Island City, NY, USA\\}
 
 \maketitle
 
 \begin{abstract}
-% TODO (150--250 words): problem, approach, main findings, takeaway.
-Replace this with the abstract.
+More and more each day, large language models are being used to run help desks and chatbots to look up information from a database and preform tasks such as create tickets, issue refunds, and look up order information. Due to the fact that the chatbots receive information in the same input, attackers are able to override instructions using prompt injection to retrieve sensitive data or have the bot perform tasks outside of its intended scope. This project builds a structured threat model for an LLM-backed help desk, covering assets, trust boundaries, attacker capabilities, and a catalogue of threats including instruction override, system prompt extraction, indirect injection, tool abuse, data exfiltration through output, and cross-user data leakage. We will create a small, deliberately vulnerable demo help desk using synthetic data and mock tools, then test it with a repeatable suite of attack cases that have automatically checkable success conditions. We will then compare a no-defense baseline against individual and combined mitigations, including least-privilege tool design, human approval for sensitive actions, separation of untrusted content, input screening, output filtering, and retrieval access control. We will measure attack success rate, false refusals on benign queries, and added latency and cost, and report the results with practical recommendations for help desk builders.
 \keywords{prompt injection \and large language models \and threat modeling \and chatbot security \and mitigations}
 \end{abstract}
 
