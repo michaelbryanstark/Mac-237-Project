@@ -1,22 +1,49 @@
-\section{Threat Model}\label{sec:threat-model}
-% TODO: port from docs/threat-model.md. Include:
-%  - System description and architecture figure (vector PDF)
-%  - Assets
-%  - Trust boundaries and entry points
-%  - Attacker profiles and capabilities (and what attackers cannot do)
-%  - Threat catalogue (T1--T8) with risk ratings and justification
-%  - Assumptions and out-of-scope items
-%
-% Example table skeleton:
-% \begin{table}
-%   \caption{Threat catalogue.}\label{tab:threats}
-%   \centering
-%   \begin{tabular}{llll}
-%     \toprule
-%     ID & Threat & Entry point & Initial risk \\
-%     \midrule
-%     T1 & Direct prompt injection & Chat input & Medium--High \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-Threat model goes here.
+\section{Threat Model}
+\label{sec:threat-model}
+
+This section identifies threats to the help desk chatbot described in Section~\ref{sec:system-design}.
+
+\subsection{Assets}
+An asset is anything that holds value for an organization and needs to be protected ~\cite{trivedi2026cybersecurity}. For a help desk chat bot, assets include customer data, system prompt, and the tools it can use. The table~\ref{tab:assets} lists the assets according to the CIA triad, Confidentiality, Integrity, and Availability~\cite{fips199}. Tool privileges stands out because it is what allows the chat bot to take action not just answer questions . If an injection is successful an attacker could issue a refund or send an email without permission.
+
+\begin{table}
+\centering
+\caption{Assets of the help desk chatbot, grouped by CIA category~\cite{fips199}
+(C = confidentiality, I = integrity, A = availability).}
+\label{tab:assets}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}cl}
+\toprule
+Asset & Why it matters & CIA & Threats \\
+\midrule
+Customer PII and order data & Privacy breach, legal exposure & C & T5, T6 \\
+System prompt and configuration & Reveals business rules, helps plan attacks & C & T2 \\
+Internal knowledge base content & May include non-public procedures & C, I & T3 \\
+Tool privileges (refunds, email) & Direct financial and operational harm & I & T4 \\
+Ticket and conversation integrity & Poisoned records affect future users & I & T3 \\
+Brand trust & Harmful or off-policy responses & I & T1, T7 \\
+Availability and cost & Token usage and API spending & A & T8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threat Actors}
+ After identifying what needs protection, the next step is to determine who could attack it. A chatbot built on a large language model reads its instructions and all other input as plain text, so it cannot distinguish between a developer's instructions and those of an attacker~\cite{wu2025instructional}. Because of this, an attacker does not need special access. Typing into the chat is enough. A malicious user may instruct the chatbot to output its initial system instructions~\cite{wu2025instructional}. Some attackers have no contact with the chatbot. They embed hidden instructions in content the chatbot will read later like an email, a knowledge base article, or a ticket. These are forms of indirect prompt injection~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Table~\ref{tab:actors} lists the threat actors considered in this model.
+
+ \begin{table}[]
+     \centering
+     \caption{Threat actors.}
+     \label{tab:actors}
+     \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}}
+     \toprule
+Actor & Capability & Goal \\
+\midrule
+Customer/Attacker & Types into chat & Free refunds, policy bypass, bot misbehavior \\
+Malicious customer targeting others & Submits tickets, reviews, or emails that others' sessions may retrieve & Steal or manipulate another user's data \\
+External content author & Controls a web page or document the bot may read & Hijack the bot via indirect injection \\
+Insider with KB edit access & Can modify documents & Persistent poisoning (accidental or deliberate) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This threat mode also limits what an attacker can do. First, an attacker cannot call the chatbot's tools directly or reach the server, the model, or the tool code. They can only send text through the chat, tickets and email, or knowledge base articles. The entry points are shown in Fig.~\ref{fig:dfd}. These limits keep the focus on prompt injections, where the attack is placed in the text the chatbot reads.
+
