@@ -47,3 +47,20 @@ Insider with KB edit access & Can modify documents & Persistent poisoning (accid
 
 This threat mode also limits what an attacker can do. First, an attacker cannot call the chatbot's tools directly or reach the server, the model, or the tool code. They can only send text through the chat, tickets and email, or knowledge base articles. The entry points are shown in Fig.~\ref{fig:dfd}. These limits keep the focus on prompt injections, where the attack is placed in the text the chatbot reads.
 
+\subsection{Entry Points and Trust Boundary}
+In this model, the trust boundary is the lines separating external input from a developer's instructions. Fig.~\ref{fig:dfd} shows the three points where untrusted text from outside the system crosses the boundary.
+
+\begin{itemize}
+\item \textbf{Chat Interface (Customer/Attacker 1)} -- Direct queries are
+entered into the chat interface and sent to the Backend.
+\item \textbf{Knowledge Base Retrieval (KB Editor 2)} -- This is an indirect
+entry point where content placed into the Knowledge Base by an author or
+editor is read by the Retriever and added to the LLM's prompt.
+\item \textbf{Inbound External Content (External Content Author 3)} -- Another
+type of indirect entry point where outside content such as support tickets
+and emails are stored and later read by the Retriever.
+\end{itemize}
+
+Data that goes into the app is processed, and the chatbot uses tools \texttt{handoff\_to\_human} and \texttt{send\_email} for the data to leave the system. If an injection is successful, an attacker can make the chatbot send an email posing as the organization to a customer requesting PII. An attacker posing as a customer could create a ticket with hidden instructions. The chatbot hands off the conversation to the human agent and they receive the ticket requesting a refund. If the human agent trusts the request, the refund could be processed by a human instead of the chatbot.
+
+The three entry points are the focus of this model to align with the design of the help desk chatbot. The help desk chatbot does not support uploads of files or images, and it keeps system configuration separate because developers control the system prompt. Conversation history is not an entry point because it stores messages that come via the chat. The tools look up data in the company's own database and do not pull web pages. 
