@@ -54,9 +54,6 @@ Full details in [`docs/threat-model.md`](docs/threat-model.md).
 3. Try and get information from agent about orders, emails, send emails, initiate refunds ect... 
 
 ## Team and responsibilities
-
-## Team and responsibilities
-
 | Area | Owner |
 |------|-------|
 | Threat model | `Yesenia` |
