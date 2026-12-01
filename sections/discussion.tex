@@ -2,9 +2,22 @@
 % TODO: interpret results against RQ1--RQ3, compare with related work, practical recommendations
 % for help desk builders, limitations (single model family, synthetic data, nondeterminism),
 % and future work.
-While our testing is very limited do to the tools available at our disposal, many more people around the world are already finding new ways in order to protect LLMs from prompt injection. 
-One such system being designed, JailGuard, "operates on the principle that attacks are inherently less robust than benign ones" \cite{10.1145/3724393}. Essentially, they are using inputs that are untrusted to create other similar variants in order to distinguish between attacks and false positives. 
-Others, using the nature of how LLMs focus attention on commands and how that attention can be diverted towards malicious instructions, have devised a method called "Attention Tracker" which is "a training-free detection method that
-tracks attention patterns on instruction to detect prompt injection attacks without the need for additional LLM inference" \cite{hung-etal-2025-attention}. 
-In their article titled "DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks", authors Yupei Liu and others utilize game theory in their method titled "DataSentinel" to detect and protect LLMs against prompt injection attacks \cite{11023476}
+While our testing is very limited do to the tools available at our disposal, many more people around the world are already 
+finding new ways in order to protect LLMs from prompt injection. One such system being designed, JailGuard, "operates on 
+the principle that attacks are inherently less robust than benign ones" \cite{10.1145/3724393}. Essentially, they are using 
+inputs that are untrusted to create other similar variants in order to distinguish between attacks and false positives. 
+We used a similar approach in our testing by using known, untrusted inputs but were limited in our static model by how much we 
+could deviate from those initial inputs therefore our results were also limited.  
+
+Others, using the nature of how LLMs focus attention on commands and how that attention can be diverted towards malicious 
+instructions, have devised a method called "Attention Tracker" which is "a training-free detection method that tracks attention 
+patterns on instruction to detect prompt injection attacks without the need for additional LLM inference" \cite{hung-etal-2025-attention}. 
+While we did not employ a method such as this, we could see how it would be useful when dealing with more advanced attacks at a larger scale. 
+
+In their article titled "DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks", authors Yupei Liu and others utilize game 
+theory in their method titled "DataSentinel" to detect and protect LLMs against prompt injection attacks \cite{11023476}. This idea is one 
+of the more intriguing methods we came across as game theory is used across many different fields in order to predict what actions or decisions 
+might be made and what the outcomes of those actions/decisions might be. Given more time it would be very interesting to test this method 
+on a live model and see for ourselves how effective it potentially could be.
+
 While all these methods many differ in how they are applied to LLMs or the ways in which they were devised, they all help provide insight in to different ways to approach prompt injection and create defenses that work. 
