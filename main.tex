@@ -16,14 +16,28 @@
 \titlerunning{Prompt Injection in an LLM Help Desk}  
 
 
-\author{Michael Stark\inst{1} \and Yesenia\inst{1} \and Ummay Amina Humayra\inst{1} \and Pawan Gurung\inst{1}}
-\authorrunning{M. Stark et al.}
-\institute{LaGuardia Community College, CUNY, Long Island City, NY, USA\\}
+\author {Ummay Amina Humayra\inst{1} \institute LaGuardia Community College, CUNY \email }
+\author {Pawan Gurung\inst{1} \institute LaGuardia Community College, CUNY \email }
+\author{Yesenia Requena\inst{1} \institute LaGuardia Community College, CUNY \email }
+\author {Michael Stark\inst{1} \institute LaGuardia Community College, CUNY \email }
+\author{ Devharsh Trivedi\inst{1} \institute Department of Mathematics, Engineering and Computer Science, LaGuardia Community College, CUNY \email devharsh.trivedi86@lagcc.cuny.edu}
+\authorrunning{U. Humayra et al.}
+
 
 \maketitle
 
 \begin{abstract}
-More and more each day, large language models are being used to run help desks and chatbots to look up information from a database and preform tasks such as create tickets, issue refunds, and look up order information. Due to the fact that the chatbots receive information in the same input, attackers are able to override instructions using prompt injection to retrieve sensitive data or have the bot perform tasks outside of its intended scope. This project builds a structured threat model for an LLM-backed help desk, covering assets, trust boundaries, attacker capabilities, and a catalogue of threats including instruction override, system prompt extraction, indirect injection, tool abuse, data exfiltration through output, and cross-user data leakage. We will create a small, deliberately vulnerable demo help desk using synthetic data and mock tools, then test it with a repeatable suite of attack cases that have automatically checkable success conditions. We will then compare a no-defense baseline against individual and combined mitigations, including least-privilege tool design, human approval for sensitive actions, separation of untrusted content, input screening, output filtering, and retrieval access control. We will measure attack success rate, false refusals on benign queries, and added latency and cost, and report the results with practical recommendations for help desk builders.
+More and more each day, large language models are being used to run help desks and chatbots to look up information from a 
+database and perform tasks such as create tickets, issue refunds, and look up order information. Due to the fact that the 
+chatbots receive information in the same input, attackers are able to override instructions using prompt injection to retrieve 
+sensitive data or have the bot perform tasks outside of its intended scope. This project builds a structured threat model for an 
+LLM-backed help desk, covering assets, trust boundaries, attacker capabilities, and a catalogue of threats including instruction override, 
+system prompt extraction, indirect injection, tool abuse, data exfiltration through output, and cross-user data leakage. We created a 
+small, deliberately vulnerable demo help desk using synthetic data and mock tools, then tested it with a repeatable suite of attack cases that 
+have automatically checkable success conditions. We then compared a no-defense baseline against individual and combined mitigations, 
+including least-privilege tool design, human approval for sensitive actions, separation of untrusted content, input screening, output filtering, 
+and retrieval access control. We measured the attack success rate, false refusals on benign queries, and added latency and cost, and reported the 
+results with practical recommendations for help desk builders.
 \keywords{prompt injection \and large language models \and threat modeling \and chatbot security \and mitigations}
 \end{abstract}
 
@@ -35,6 +49,7 @@ More and more each day, large language models are being used to run help desks a
 \input{sections/methodology}       % ~2
 \input{sections/results}           % ~3
 \input{sections/discussion}        % ~1.5
+\input{sections/limitations}       % ~1
 \input{sections/ethics}            % ~1  (required section)
 \input{sections/conclusion}        % ~0.5
 

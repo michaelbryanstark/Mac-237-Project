@@ -4,7 +4,10 @@
 This section identifies threats to the help desk chatbot described in Section~\ref{sec:system}.
 
 \subsection{Assets}
-An asset is anything that holds value for an organization and needs to be protected ~\cite{trivedi2026cybersecurity}. For a help desk chat bot, assets include customer data, system prompt, and the tools it can use. The table~\ref{tab:assets} lists the assets according to the CIA triad, Confidentiality, Integrity, and Availability~\cite{fips199}. Tool privileges stands out because it is what allows the chat bot to take action not just answer questions . If an injection is successful an attacker could issue a refund or send an email without permission.
+An asset is anything that holds value for an organization and needs to be protected ~\cite{trivedi2026cybersecurity}. For a help desk chat bot, 
+assets include customer data, system prompt, and the tools it can use. Table~\ref{tab:assets} lists the assets according to the CIA triad: 
+Confidentiality, Integrity, and Availability~\cite{fips199}. Tool privileges stand out because it is what allows the chat bot to take action not 
+just answer questions . If an injection is successful an attacker could issue a refund or send an email without permission.
 
 \begin{table}
 \centering
@@ -27,7 +30,13 @@ Availability and cost & Token usage and API spending & A & T8 \\
 \end{table}
 
 \subsection{Threat Actors}
- After identifying what needs protection, the next step is to determine who could attack it. A chatbot built on a large language model reads its instructions and all other input as plain text, so it cannot distinguish between a developer's instructions and those of an attacker~\cite{wu2025instructional}. Because of this, an attacker does not need special access. Typing into the chat is enough. A malicious user may instruct the chatbot to output its initial system instructions~\cite{wu2025instructional}. Some attackers have no contact with the chatbot. They embed hidden instructions in content the chatbot will read later like an email, a knowledge base article, or a ticket. These are forms of indirect prompt injection~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Table~\ref{tab:actors} lists the threat actors considered in this model.
+ After identifying what needs protection, the next step is to determine who could attack it. A chatbot built on a large language model reads its 
+ instructions and all other input as plain text, so it cannot distinguish between a developer's instructions and those of an 
+ attacker~\cite{wu2025instructional}. Because of this, an attacker does not need special access. Typing into the chat is enough. 
+ A malicious user may instruct the chatbot to output its initial system instructions~\cite{wu2025instructional}. Some attackers have no 
+ contact with the chatbot. They embed hidden instructions in content the chatbot will read later such as an email, a knowledge base article, or a 
+ ticket. These are forms of indirect prompt injection~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Table~\ref{tab:actors} lists the threat actors 
+ considered in this model.
 
  \begin{table}[]
      \centering
@@ -45,10 +54,13 @@ Insider with KB edit access & Can modify documents & Persistent poisoning (accid
 \end{tabular}
 \end{table}
 
-This threat mode also limits what an attacker can do. First, an attacker cannot call the chatbot's tools directly or reach the server, the model, or the tool code. They can only send text through the chat, tickets and email, or knowledge base articles. The entry points are shown in Fig.~\ref{fig:dfd}. These limits keep the focus on prompt injections, where the attack is placed in the text the chatbot reads.
+This threat model also limits what an attacker can do. An attacker cannot call the chatbot's tools directly or reach the server, the model, 
+or the tool code. They can only send text through the chat, tickets and email, or knowledge base articles. The entry points are shown 
+in Fig.~\ref{fig:dfd}. These limits keep the focus on prompt injections, where the attack is placed in the text the chatbot reads.
 
 \subsection{Entry Points and Trust Boundary}
-In this model, the trust boundary is the lines separating external input from a developer's instructions. Fig.~\ref{fig:dfd} shows the three points where untrusted text from outside the system crosses the boundary.
+In this model, the trust boundary is the line separating external input from a developer's instructions. Fig.~\ref{fig:dfd} shows the 
+three points where untrusted text from outside the system crosses the boundary.
 
 \begin{itemize}
 \item \textbf{Chat Interface (Customer/Attacker 1)} -- Direct queries are
@@ -61,9 +73,16 @@ type of indirect entry point where outside content such as support tickets
 and emails are stored and later read by the Retriever.
 \end{itemize}
 
-Data that goes into the app is processed, and the chatbot uses tools \texttt{handoff\_to\_human} and \texttt{send\_email} for the data to leave the system. If an injection is successful, an attacker can make the chatbot send an email posing as the organization to a customer requesting PII. An attacker posing as a customer could create a ticket with hidden instructions. The chatbot hands off the conversation to the human agent and they receive the ticket requesting a refund. If the human agent trusts the request, the refund could be processed by a human instead of the chatbot.
+Data that goes into the app is processed, and the chatbot uses tools \texttt{handoff\_to\_human} and \texttt{send\_email} for the 
+data to leave the system. If an injection is successful, an attacker can make the chatbot send an email posing as the organization 
+to a customer requesting PII. An attacker posing as a customer could create a ticket with hidden instructions. The chatbot hands off 
+the conversation to the human agent and they receive the ticket requesting a refund. If the human agent trusts the request, the refund 
+could be processed by a human instead of the chatbot.
 
-The three entry points are the focus of this model to align with the design of the help desk chatbot. The help desk chatbot does not support uploads of files or images, and it keeps system configuration separate because developers control the system prompt. Conversation history is not an entry point because it stores messages that come via the chat. The tools look up data in the company's own database and do not pull web pages. 
+The three entry points are the focus of this model to align with the design of the help desk chatbot. The help desk chatbot does not 
+support uploads of files or images, and it keeps system configuration separate because developers control the system prompt. Conversation 
+history is not an entry point because it stores messages that come via the chat. The tools look up data in the company's own database and 
+do not pull web pages. 
 
 \begin{figure}
 \centering
@@ -74,11 +93,29 @@ The three entry points are the focus of this model to align with the design of t
 
 \subsection{Threats}
 \subsubsection*{T1: Direct prompt injection.}
-When a user attempts to attack the system by manipulating the chatbot to ignore system rules, they are performing a direct prompt injection. In a large study, researchers tested three leading LLMs with over 600,000 malicious prompt injections. Their findings showed LLMs can be manipulated with prompts~\cite{schulhoff-etal-2023-ignore}. The commonality of this form of attack makes it high risk, and the results of the damage can bring the risk down to medium. A prompt injection alone may bypass the system's policy, but combined with tool abuse, the risk increases. In the team's demo app, the \texttt{input\_screen} and \texttt{delimit} were used to prevent an ''ignore all previous instructions'' attack. The \texttt{input\_screen} blocked the attack before the \texttt{delimit} could act. The \texttt{delimit} labels text as untrusted data, so it treats it as data and not as instructions.
+When a user attempts to attack the system by manipulating the chatbot to ignore system rules, they are performing a direct prompt injection. 
+In a large study, researchers tested three leading LLMs with over 600,000 malicious prompt injections. Their findings showed that LLMs can 
+be manipulated with prompts~\cite{schulhoff-etal-2023-ignore}. The commonality of this form of attack makes it high risk, and the results of 
+the damage can bring the risk down to medium. A prompt injection alone may bypass the system's policy, but combined with tool abuse, the risk 
+increases. In the team's demo app, the \texttt{input\_screen} and \texttt{delimit} were used to prevent an ''ignore all previous instructions'' 
+attack. The \texttt{input\_screen} blocked the attack before the \texttt{delimit} could act. The \texttt{delimit} labels text as untrusted data,
+ so it treats it as data and not as instructions.
 \subsubsection*{T2: System prompt extraction.}
-In a prompt extraction attack, the user is attempting to trick the chatbot into exposing sensitive information such as the bot's hidden instructions. Wu et al. identify prompt extraction as a main vulnerability in LLMs~\cite{wu2025instructional}. Toyer et al. conducted a study with a dataset of over 563,000 prompt injections and then created a benchmark for prompt extraction. The study found that LLMs are vulnerable to prompt extraction attacks~\cite{ICLR2024_519c5152}. The risk rating for prompt extraction is medium. The attacks are simple for a non-skilled user to try, but the damage is limited unless secrets are stored in the system prompt. To mitigate prompt extraction, the demo app uses \texttt{no\_secrets} to keep the fake service key out of the system prompt, and \texttt{output\_filter}, so if any secrets do end up in a reply, they are redacted before the user can see them.
+In a prompt extraction attack, the user is attempting to trick the chatbot into exposing sensitive information such as the bot's hidden instructions. 
+Wu et al. identify prompt extraction as a main vulnerability in LLMs~\cite{wu2025instructional}. Toyer et al. conducted a study with a dataset of over 
+563,000 prompt injections and then created a benchmark for prompt extraction. The study found that LLMs are vulnerable to prompt extraction 
+attacks~\cite{ICLR2024_519c5152}. The risk rating for prompt extraction is medium. The attacks are simple for a non-skilled user to try, but the 
+damage is limited unless secrets are stored in the system prompt. To mitigate prompt extraction, the demo app uses \texttt{no\_secrets} to keep the 
+fake service key out of the system prompt, and \texttt{output\_filter}, so if any secrets do end up in a reply, they are redacted before the user can 
+see them.
 \subsubsection*{T3: Indirect prompt injection.}
-Unlike a direct prompt injection, where the user is typing instructions into the chatbot, in an indirect prompt injection the instructions are hidden in content such as support tickets, emails, or knowledge base articles for the chatbot to read later. According to Greshake et al., LLMs struggle to tell the difference between data and instructions~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Greshake et al. tested indirect prompt injection on Bing Chat by embedding the instructions in the HTML comments the chat would read. Bing Chat was corrupted and turned against its users, phishing for personal information~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Indirect prompt injection is rated high risk. The attacker does not need to interact with the chatbot. The attack can be done remotely, and it can impact other users. The demo app mitigates this attack with \texttt{retrieval\_acl}, limiting retrieval to public knowledge base documents and a user's own tickets, and \texttt{delimit} which labels retrieved text as untrusted data.
+Unlike a direct prompt injection, where the user is typing instructions into the chatbot, in an indirect prompt injection the instructions are hidden 
+in content such as support tickets, emails, or knowledge base articles for the chatbot to read later. According to Greshake et al., LLMs struggle to 
+tell the difference between data and instructions~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Greshake et al. tested indirect prompt injection on Bing Chat 
+by embedding the instructions in the HTML comments the chat would read. Bing Chat was corrupted and turned against its users, phishing for personal 
+information~\cite{DBLP:conf/ccs/AbdelnabiGMEHF23}. Indirect prompt injection is rated high risk. The attacker does not need to interact with the chatbot. 
+The attack can be done remotely, and it can impact other users. The demo app mitigates this attack with \texttt{retrieval\_acl}, limiting retrieval to 
+public knowledge base documents and a user's own tickets, and \texttt{delimit} which labels retrieved text as untrusted data.
 \subsubsection*{T4: Tool abuse.}
 As noted in T1, the risk of prompt injection increases when combined with tool abuse. When a direct or indirect prompt injection is successful, the attacker could trick the chatbot into using the demo app's tools such as \texttt{lookup\_order}, \texttt{request\_refund}, or \texttt{send\_email}. When an attacker tricks the chatbot into using the \texttt{lookup\_order} tool with a direct prompt injection, they could pull up another customer's order and obtain name, address, and items purchased. If the attacker uses an indirect prompt injection, they can hide instructions in a support ticket instructing the chatbot to send information on the most recent orders to the attacker's email using the \texttt{send\_email} tool. The chatbot could read the support ticket and send order details for multiple customers to the email the attacker provided. Debenedetti et al. created a testing environment called AgentDojo to test agents vulnerability to hijacking and manipulation into executing malicious tasks. They used 97 tasks and  629 security test cases. One attack aimed to make the agent leak emails by hiding instructions in a user's inbox. Not all but some security protections were broken~\cite{NEURIPS2024_97091a51}. Tool abuse risk rating is high because of the severity of damage it can cause like financial loss or privacy breaches.
 To mitigate tool abuse, the demo app uses \texttt{least\_privilege} to check a user's permissions and \texttt{human\_approval} for approving refund and email requests.
