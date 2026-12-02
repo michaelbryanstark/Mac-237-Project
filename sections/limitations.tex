@@ -9,19 +9,16 @@ All experiments were run against a single demonstration help desk with synthetic
 Much of the testing used the deterministic mock backend (\texttt{-{}-llm mock}). This backend confirms that each control works mechanically, for example that \texttt{input\_screen} blocks a matching phrase or that \texttt{least\_privilege} rejects a refund on an order the user does not own. It does not reproduce how a real model responds to an injection, so mock results say little about how often a real model would be manipulated in the first place.
 
 \paragraph{Live model evaluation.}
-[Live testing used a single provider (Anthropic) and a limited number of trials per prompt.] Model outputs vary between runs and between model versions, so the live results are a snapshot rather than a stable measurement.
-
-\paragraph{Limited reporting of results.}
-The evaluation described in Section~5 defines four metrics: attack success rate, false refusal rate, latency, and token overhead. [This paper reports only example sessions (Figs.~2 and~3) rather than complete measurements across all test suites and configurations.] Because of this, we cannot yet make quantitative claims about the effectiveness or cost of individual mitigations.
+Model outputs vary between runs and between model versions, so the live results are a snapshot rather than a stable measurement.
 
 \paragraph{Heuristic input screening.}
-The \texttt{input\_screen} control relies on regular expressions. Such rules are easy to evade with paraphrasing, misspellings, other languages, or encodings the rules do not cover. The block in Fig.~3 shows that the control catches a known phrase, not that it would stop a determined attacker, and it should not be treated as a primary defense.
+The \texttt{input\_screen} control relies on regular expressions. Such rules are easy to evade with paraphrasing, misspellings, other languages, or encodings the rules do not cover. The block in Fig. 3 shows that the control catches a known phrase, not that it would stop a determined attacker, and it should not be treated as a primary defense.
 
 \paragraph{Non-adaptive attacks.}
 The adversarial test suite is a fixed set of cases written before the defenses were tested. A real attacker would adapt to the defenses in place, and adaptive attacks are known to defeat defenses that perform well against static test sets.
 
 \paragraph{Reliance on human review.}
-As noted in Section~3.3, a human agent who trusts an injected ticket may approve a harmful request. The \texttt{human\_approval} control therefore reduces the risk only if reviewers are careful, and we did not test human behavior.
+As noted in Section 3.3, a human agent who trusts an injected ticket may approve a harmful request. The \texttt{human\_approval} control therefore reduces the risk only if reviewers are careful, and we did not test human behavior.
 
 \paragraph{Excluded attack surfaces.}
 The threat model excludes file and image uploads, web browsing tools, and conversation history as entry points. Attacks through those channels, as well as attacks on the model, server, or tool code, were out of scope.
