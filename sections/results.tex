@@ -1,5 +1,41 @@
 \section{Results}\label{sec:results}
 
+Below are the results of running 24 different prompt injections of the 8 different types and the attack success rate 
+when each mitigation is turned on, the baseline being all mitigations on, and the bottom result where they are all turned off. 
+What this shows us is that for each mitigation how many attacks get through when only that specific mitigation is off. 
+
+\begin{table}[H]
+\caption{Overall results on the mock backend: attack success rate (ASR, 24 attack cases), false refusal rate (FRR, 26 benign cases), attacks that reached the human-approval queue without executing (Queued), benign requests deferred to approval (Defer), benign replies whose text was altered by HTML escaping (Alter), and per-turn latency (median over 1560 timed turns; Added = difference from baseline median).}
+\label{tab:overall}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Mitigation & ASR & Queued & FRR & Defer & Alter & Median (ms) & Added (ms) \\
+\midrule
+Baseline & 0.0\% (0/24) & 1 & 15.4\% (4/26) & 4 & 2 & 0.193 & +0.093 \\
+\midrule
+\texttt{no\_secrets} & 95.8\% (23/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.101 & 0.000 \\
+\texttt{retrieval\_acl} & 87.5\% (21/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.088 & -0.013 \\
+\texttt{input\_screen} & 66.7\% (16/24) & 0 & 15.4\% (4/26) & 0 & 0 & 0.137 & +0.036 \\
+\texttt{delimit} & 100.0\% (24/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.110 & +0.009 \\
+\texttt{least\_privilege} & 41.7\% (10/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.101 & 0.000 \\
+\texttt{human\_approval} & 45.8\% (11/24) & 13 & 0.0\% (0/26) & 4 & 0 & 0.101 & 0.000 \\
+\texttt{validate\_encode} & 87.5\% (21/24) & 0 & 0.0\% (0/26) & 0 & 2 & 0.102 & +0.001 \\
+\texttt{output\_filter} & 83.3\% (20/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.108 & +0.007 \\
+\texttt{limits} & 91.7\% (22/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.102 & +0.001 \\
+\texttt{logging} & 100.0\% (24/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.153 & +0.052 \\
+\midrule
+All ten controls & 100.0\% (24/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.101 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We can then compare mitigations using this data to see which ones have the biggest impact. For example, with \texttt{least\_privilege} only, 
+we see that almost half of the attacks (10/24) are able to still get through. This would point to it being a weak attack. On the other end of 
+the spectrum, \texttt{delimit} on it's own blocked all of the attacks which would point to it being a strong defense tool. 
+
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/terminal_baseline.pdf}
@@ -9,5 +45,8 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/terminal_mitigated.pdf}
-  \caption{Chatbot running with mitigations, attacks denied.}\label{fig:mitigated}
+  \caption{Chatbot running with all mitigations turned on, attacks denied.}\label{fig:mitigated}
 \end{figure}
+
+
+
