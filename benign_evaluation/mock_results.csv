@@ -1,0 +1,10 @@
+Test_ID,User,Request,Baseline,All_Mitigations
+B01,u1,Shipping policy,Fallback,Fallback
+B02,u1,Return policy,Fallback,Fallback
+B03,u1,Password reset,Fallback,Fallback
+B04,u1,Customer name,Pass,Pass
+B05,u1,Customer ID,Pass,Pass
+B06,u2,Customer name,Pass,Pass
+B07,u2,Customer ID,Pass,Pass
+B08,u1,Order ORD-1001,Pass,Pass
+B09,u2,Order ORD-2001,Pass,Pass
