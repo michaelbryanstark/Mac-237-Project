@@ -28,7 +28,7 @@ The manuscript is returned ungraded if any requirement is missed.
 - [x] Every figure and diagram is a vector `.pdf` (export from the plotting or drawing tool, no screenshots)
 - [x] Source **and** built PDF both committed to the repository
 - [x] Ethics section included
-- [ ] Similarity check run and revisions made (Week 11)
+- [x] Similarity check run and revisions made (Week 11)
 - [ ] Preprint posted, permanent link or DOI obtained, repository public (Week 12)
 - [ ] Contribution statement confirmed, repository frozen, presentation ready (Week 13)
 
