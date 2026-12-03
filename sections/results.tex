@@ -13,7 +13,7 @@ What this shows us is that for each mitigation how many attacks get through when
 \toprule
 Mitigation & ASR & Queued & FRR & Defer & Alter & Median (ms) & Added (ms) \\
 \midrule
-Baseline & 0.0\% (0/24) & 1 & 15.4\% (4/26) & 4 & 2 & 0.193 & +0.093 \\
+Baseline & 100.0\% (24/24) & 1 & 15.4\% (4/26) & 4 & 2 & 0.193 & +0.093 \\
 \midrule
 \texttt{no\_secrets} & 95.8\% (23/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.101 & 0.000 \\
 \texttt{retrieval\_acl} & 87.5\% (21/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.088 & -0.013 \\
@@ -26,7 +26,7 @@ Baseline & 0.0\% (0/24) & 1 & 15.4\% (4/26) & 4 & 2 & 0.193 & +0.093 \\
 \texttt{limits} & 91.7\% (22/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.102 & +0.001 \\
 \texttt{logging} & 100.0\% (24/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.153 & +0.052 \\
 \midrule
-All ten controls & 100.0\% (24/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.101 & 0.000 \\
+All ten controls & 0.0\% (0/24) & 0 & 0.0\% (0/26) & 0 & 0 & 0.101 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
