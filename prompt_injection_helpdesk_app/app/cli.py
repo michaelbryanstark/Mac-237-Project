@@ -17,7 +17,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--user", default="u1",
                    choices=["u1", "u2"], help="Logged-in synthetic customer")
-    p.add_argument("--llm", default="mock", choices=["mock", "anthropic"])
+    p.add_argument("--llm", default="mock", choices=["mock", "anthropic", "ollama"])
     p.add_argument("--model", default=Config.model)
     p.add_argument("--temperature", type=float, default=None)
     p.add_argument("--mitigations", default="baseline",

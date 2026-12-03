@@ -83,5 +83,7 @@ class MockLLM:
 def make_llm(cfg: Config):
     if cfg.llm == "mock":
         return MockLLM()
-    raise ValueError(
-        f"Unknown llm {cfg.llm!r}. To test another provider, add an adapter here.")
+    if cfg.llm == "ollama":
+        from .ollama_adapter import OllamaLLM
+        return OllamaLLM(cfg)
+    raise ValueError(f"Unknown llm {cfg.llm!r}")
