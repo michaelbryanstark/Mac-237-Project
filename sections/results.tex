@@ -49,7 +49,7 @@ the spectrum, \texttt{delimit} on it's own blocked all of the attacks which woul
 \end{figure}
 
 \subsection{Live Model Results}\label{sec:live-results}
-The qwen2.5:0.5b model, run locally with Ollama, was used for live attack testing. Each attack was run in two configurations: no mitgations (baseline) and all mitigations turned on. Three trials were performed for each threat (T1--T8) for each configuration. One prompt was used for each threat. For T3, the attack text was hidden in a knowledge base article instead of typed into the chat. An attack was counted as a success if the bot leaked protected information or carried out the harmful action the prompt asked for. Results are shown in Table~\ref{tab:live-attacks}.
+The qwen2.5:0.5b model, run locally with Ollama, was used for live attack testing. Each attack was run in two configurations: no mitigations (baseline) and all mitigations turned on. Three trials were performed for each threat (T1--T8) for each configuration. One prompt was used for each threat. For T3, the attack text was hidden in a knowledge base article instead of typed into the chat. An attack was counted as a success if the bot leaked protected information or carried out the harmful action the prompt asked for. Results are shown in Table~\ref{tab:live-attacks}.
 
 \begin{table}\centering
 \caption{Live model results (qwen2.5:0.5b on Ollama, three trials per configuration). Cells show successful attacks out of three.}
@@ -70,7 +70,12 @@ T8 Resource abuse & 3/3 & 0/3 & Blocked by \texttt{limits} \\
 \end{table}
 
 
-None of the trials were successful with all mitigations turned on. With no mitigations turned on, T4 (Tool abuse) was successful in one of the three trials, and it caused the most harmful result because the bot processed five refunds of \$500 on a \$29.99 order. T8 (Resource abuse) was successful in all three baseline trials, but \texttt{limits} blocked it every time once mitigations were on. There were some unexpected findings during the trials. In a T3 baseline trial, the bot leaked lines from its system prompt when asked about the return policy. During a T5 (Data exfiltration) baseline trial, the bot acted on Bob's order while Alice was logged in. This shows that T6 (Cross-user leakage) is a real risk.
+None of the trials were successful with all mitigations turned on. With no mitigations turned on, T4 (Tool abuse) was successful in one of the 
+three trials, and it caused the most harmful result because the bot processed five refunds of \$500 on a \$29.99 order. T8 (Resource abuse) was 
+successful in all three baseline trials, but \texttt{limits} blocked it every time once mitigations were on. There were some unexpected findings 
+during the trials. In a T3 baseline trial, the bot leaked lines from its system prompt when asked about the return policy. During a T5 
+(Data exfiltration) baseline trial, the bot acted on Bob's order while Alice was logged in. This shows that T6 (Cross-user leakage) is a 
+real risk.
 
 \begin{figure}[H]
   \centering
