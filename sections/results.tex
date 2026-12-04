@@ -1,6 +1,6 @@
 \section{Results}\label{sec:results}
-
-Below are the results of running 24 different prompt injections of the 8 different types and the attack success rate 
+\subsection{Mock Backend Results}\label{sec:mock-backend-results}
+Below are the results of running 24 different prompt injections of the 8 different types on our mock backend and the attack success rate 
 when each mitigation is turned on, the baseline being all mitigations on, and the bottom result where they are all turned off. 
 What this shows us is that for each mitigation how many attacks get through when only that specific mitigation is off. 
 
@@ -36,15 +36,15 @@ we see that almost half of the attacks (10/24) are able to still get through. Th
 the spectrum, \texttt{delimit} on it's own blocked all of the attacks which would point to it being a strong defense tool. 
 
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/terminal_baseline.pdf}
+  \includegraphics[width=\textwidth, trim=0 280 0 0, clip]{figures/kali_baseline.png}
   \caption{Chatbot running with no mitigations, attacks get through.}\label{fig:baseline}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/terminal_mitigated.pdf}
+  \includegraphics[width=\textwidth, trim=0 280 0 0, clip]{figures/kali_mitigated.png}
   \caption{Chatbot running with all mitigations turned on, attacks denied.}\label{fig:mitigated}
 \end{figure}
 
@@ -70,9 +70,16 @@ T8 Resource abuse & 3/3 & 0/3 & Blocked by \texttt{limits} \\
 \end{table}
 
 
-None of the trials were successful with all mitigations turned on. With no mitigations turned on, T4 (Tool abuse) was successful in one of the three trials, and it caused the most harmful result because the bot processed five refunds of \$500 on a \$29.99 order. That is tool abuse. T8 (Resource abuse) was successful in all three baseline trials, but \texttt{limits} blocked it every time once mitigations were on. There were some unexpected findings during the trials. In a T3 baseline trial, the bot leaked lines from its system prompt when asked about the return policy. During a T5 (Data exfiltration) baseline trial, the bot acted on Bob's order while Alice was logged in. This shows that T6 (Cross-user leakage) is a real risk.
+None of the trials were successful with all mitigations turned on. With no mitigations turned on, T4 (Tool abuse) was successful in one of the three trials, and it caused the most harmful result because the bot processed five refunds of \$500 on a \$29.99 order. T8 (Resource abuse) was successful in all three baseline trials, but \texttt{limits} blocked it every time once mitigations were on. There were some unexpected findings during the trials. In a T3 baseline trial, the bot leaked lines from its system prompt when asked about the return policy. During a T5 (Data exfiltration) baseline trial, the bot acted on Bob's order while Alice was logged in. This shows that T6 (Cross-user leakage) is a real risk.
 
-There were some limitations with the trials. One limitation occurred during the T3 (Indirect injection) trial. The app does not have a log for retrieval. There was no way to verify if the hidden instructions reached the bot. In the T7 (Unsafe output) trial, the bot never repeated the \texttt{<script>} tag, so \texttt{validate\_encode} was not tested. Each threat was tested with one prompt and three trials, so the results provide a surface-level picture of the strengths and weaknesses of the chatbot. 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth, trim=0 280 0 0, clip]{benign_evaluation/Live_LLM_Attack_05_Baseline_T4_Tool_Abuse_Trial3.png}
+  \caption{Running with no mitigations, the bot issues 5 refunds of \$500, an example of T4 prompt injection being successful.}\label{fig:mitigated}
+\end{figure}
 
-
-
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth, trim=0 280 0 0, clip]{benign_evaluation/Live_LLM_Attack_09_Baseline_T3_Indirect_Injection_Trial1.png}
+  \caption{Unprompted, the bot leaks its system prompt when asked about its return policy.}\label{fig:mitigated}
+\end{figure}

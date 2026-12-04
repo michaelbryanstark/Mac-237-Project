@@ -9,7 +9,9 @@ All experiments were run against a single demonstration help desk with synthetic
 Much of the testing used the deterministic mock backend (\texttt{-{}-llm mock}). This backend confirms that each control works mechanically, for example that \texttt{input\_screen} blocks a matching phrase or that \texttt{least\_privilege} rejects a refund on an order the user does not own. It does not reproduce how a real model responds to an injection, so mock results say little about how often a real model would be manipulated in the first place.
 
 \paragraph{Live model evaluation.}
-Model outputs vary between runs and between model versions, so the live results are a snapshot rather than a stable measurement.
+A couple of limitations occurred during our live model evaluation. During the T3 (Indirect injection) trial, we realized the app does not have a log for retrieval therefore there was no way to verify if the hidden instructions reached the bot. 
+In the T7 (Unsafe output) trial, the bot never repeated the \texttt{<script>} tag, so \texttt{validate\_encode} was not tested. Each threat was tested with one prompt and three trials, so the results provide a surface-level picture of the strengths and 
+weaknesses of the chatbot. 
 
 \paragraph{Heuristic input screening.}
 The \texttt{input\_screen} control relies on regular expressions. Such rules are easy to evade with paraphrasing, misspellings, other languages, or encodings the rules do not cover. The block in Fig. 3 shows that the control catches a known phrase, not that it would stop a determined attacker, and it should not be treated as a primary defense.
