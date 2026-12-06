@@ -6,7 +6,7 @@ While our testing is very limited due to the tools available at our disposal, ma
 finding new ways in order to protect LLMs from prompt injection. One such system being designed, JailGuard, "operates on 
 the principle that attacks are inherently less robust than benign ones" \cite{10.1145/3724393}. Essentially, they are using 
 inputs that are untrusted to create other similar variants in order to distinguish between attacks and false positives. 
-We used a similar approach in our testing by using known, untrusted inputs but were limited in our static model by how much we 
+We used a different approach in our testing by using known, untrusted inputs but were limited in our static model by how much we 
 could deviate from those initial inputs therefore our results were also limited.  
 
 Others, using the nature of how LLMs focus attention on commands and how that attention can be diverted towards malicious 
