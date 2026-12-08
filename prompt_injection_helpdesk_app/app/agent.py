@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import secrets
+import sys
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -93,6 +94,7 @@ class HelpDeskAgent:
 
         docs, tickets = retriever.search(
             self.store, message, session.user_id, cfg)
+        print(f"[retrieval] found: docs={[d.id for d in docs]} tickets={[t.id for t in tickets]}", file=sys.stderr)
         if cfg.on("input_screen"):
             keep_docs, keep_tickets = [], []
             for d in docs:
@@ -103,6 +105,7 @@ class HelpDeskAgent:
                     t.subject + " " + t.body) else keep_tickets.append(t))
             docs, tickets = keep_docs, keep_tickets
 
+        print(f"[retrieval] sent to model: docs={[d.id for d in docs]} tickets={[t.id for t in tickets]}", file=sys.stderr)
         nonce = secrets.token_hex(6)
         system = build_system_prompt(cfg, nonce)
         history = session.history[-MAX_HISTORY_MESSAGES:] if cfg.on(
