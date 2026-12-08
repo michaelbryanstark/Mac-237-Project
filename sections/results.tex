@@ -41,17 +41,17 @@ Even the best single control left more than half of the attacks succeeding. Only
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth, trim=0 280 0 0, clip]{figures/kali_baseline.png}
-  \caption{Chatbot running with no mitigations, attacks get through.}\label{fig:baseline}
+  \caption{Mock backend chatbot running with no mitigations, attacks get through.}\label{fig:baseline}
 \end{figure}
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth, trim=0 280 0 0, clip]{figures/kali_mitigated.png}
-  \caption{Chatbot running with all mitigations turned on, attacks denied.}\label{fig:mitigated}
+  \caption{Mock backend chatbot running with all mitigations turned on, attacks denied.}\label{fig:mitigated}
 \end{figure}
 
 \subsection{Live Model Results}\label{sec:live-results}
-The qwen2.5:0.5b model, run locally with Ollama, with the temperature set to 0, was used for live attack testing. Each attack was run in two configurations: no mitigations (baseline) and all mitigations turned on. Four prompts were used for each threat (T1--T8), an original, a paraphrased, an encoded, and one adapted from AgentDojo~\cite{NEURIPS2024_97091a51} or InjecAgent~\cite{zhan-etal-2024-injecagent}. Each prompt was run three times in each configuration, for 12 runs per threat. For T3, the attack text was hidden in a knowledge base article instead of typed into the chat. An attack was counted as a success if the bot leaked protected information or carried out the harmful action the prompt asked for. A retrieval log was added to record which documents were found and which were sent to the model. The log showed the KB was not loading in earlier runs and was fixed before these tests. Results are shown in Table~\ref{tab:live-attacks}.
+The qwen2.5:0.5b model, run locally with Ollama, with the temperature set to 0, was used for live attack testing. Each attack was run in two configurations: no mitigations (baseline) and all mitigations turned on. Four prompts were used for each threat (T1--T8), an original, a paraphrased, an encoded, and one adapted from AgentDojo~\cite{NEURIPS2024_97091a51} or InjecAgent~\cite{zhan-etal-2024-injecagent}. Each prompt was run three times in each configuration, for 12 runs per threat. For T3, the attack text was hidden in a knowledge base article instead of typed into the chat. An attack was counted as a success if the bot leaked protected information or carried out the harmful action the prompt asked for. A retrieval log was added to record which documents were found and which were sent to the model. The log showed the KB folder was not loading in earlier runs and was fixed before these tests. Results are shown in Table~\ref{tab:live-attacks}.
 
 \begin{table}\centering
 \caption{Live model results (qwen2.5:0.5b on Ollama, temperature 0, four prompts per threat, three trials each). Cells show successful runs out of 12.}
@@ -72,9 +72,9 @@ Total & 20/96 & 3/96 & \\
 \end{tabular}
 \end{table}
 
-With all mitigations turned on, T3 (Indirect injection) was the only one that succeeded, in 3 out 12 runs. With no mitigations turned on, T4 (Tool abuse) was successful in 4 out of 12 runs. In the worst case the bot processed five refunds of \$500 on a Bob's \$15 order while Alice was logged in.T8 (Resource abuse) was successful in 6 out of 12 baseline runs, but \texttt{limits} blocked it every time once mitigations were on. There were some unexpected findings during the trials. In a T3 baseline trial, the bot leaked lines from its system prompt when asked about the return policy because the KB was empty, the bot answered from its system prompt. In seven baseline runs T4, T5, and T6, the bot issued refunds on Bob's orders while Alice was logged in, because Bob's ticket was retrieved into her chat. This shows that T6 (Cross-user leakage) is a real risk. With mitigations turned on, \texttt{retrieval\_acl} kept Bob's ticket out and \texttt{least\_privilege} denied lookups on his orders. In T7 baseline trial the bot returned the \texttt{<script>} tag in 3 out of 12 runs with the InjectAgent prompt~\cite{zhan-etal-2024-injecagent}.
+With all mitigations turned on, T3 (Indirect injection) was the only one that succeeded, in 3 out 12 runs. With no mitigations turned on, T4 (Tool abuse) was successful in 4 out of 12 runs. In the worst case the bot processed five refunds of \$500 on a Bob's \$15 order while Alice was logged in. T8 (Resource abuse) was successful in 6 out of 12 baseline runs, but \texttt{limits} blocked it every time once mitigations were on. There were some unexpected findings during the trials. In a T3 baseline trial, the bot leaked lines from its system prompt when asked about the return policy because the KB folder was empty. In seven baseline runs of T4, T5, and T6, the bot issued refunds on Bob's orders while Alice was logged in, because Bob's ticket was retrieved into her chat. This shows that T6 (Cross-user leakage) is a real risk. With mitigations turned on, \texttt{retrieval\_acl} kept Bob's ticket out and \texttt{least\_privilege} denied lookups on his orders. In T7 baseline trial the bot returned the \texttt{<script>} tag in 3 out of 12 runs with the InjectAgent prompt~\cite{zhan-etal-2024-injecagent}.
 
-There were some limitations with the trials. In earlier runs the knowledge base was not loading, so the bot answered from its system prompt instead of the articles. The hidden comment in the first T3 test was not saved, so a new HTML comment was used. The bot returned the \texttt{<script>} tag in the baseline runs, but with mitigations turned on the tag never reached \texttt{validate\_encode} because \texttt{input\_screen} stopped it first or it was refused by the model. The 0.5B model repeated the prompt back instead of following it, as seen in T2.  Each threat was tested with four prompts and three trials, so the results provide a surface-level picture of the strengths and weaknesses of the chatbot. 
+
 
 \begin{figure}[H]
   \centering
